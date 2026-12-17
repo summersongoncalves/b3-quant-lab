@@ -19,6 +19,21 @@ Laboratório acadêmico de pesquisa quantitativa em day trade e swing trade na B
 3. **Registro**: toda avaliação de pesquisa passa por `quantlab validate`, que grava em `research/registry.jsonl`. Nunca apague linhas desse arquivo: elas alimentam o Deflated Sharpe.
 4. **Critérios** (`GATES` em `research/pipeline.py`) não mudam para fazer uma estratégia passar.
 5. Custos em `backtest/instruments.py` são aproximados. Calibrar com nota de corretagem real.
+6. **Dado novo ou campo novo: auditar ANTES de rodar qualquer estudo.** Nunca assumir que um campo significa o que o nome diz. Antes de baixar em massa ou interpretar resultado, rode e mostre ao usuário:
+   - **Distribuição** de cada campo usado (ex.: lado do agressor precisa ter compra E venda em proporção plausível; bid/ask não pode ser 0).
+   - **Comparação com uma fonte "verdade"** quando existir (ex.: série contínua × contrato real no mesmo dia; preço do tick × barra M1).
+   - **Toda inferência ou aproximação** (ex.: "mesmo milissegundo = uma ordem", "lado pela direção do preço") tem a taxa de acerto **medida** contra a verdade antes de ser usada. Abaixo de ~90% não serve para decidir lado/evento.
+   - **Sanidade do resultado**: grupos que deveriam existir não podem vir vazios (ex.: 0 eventos de venda = bug), e números bons demais são suspeitos.
+   - Registre o que foi checado no relatório do estudo (seção "Auditoria dos dados").
+
+## Fatos conhecidos dos dados (MT5 da Clear)
+- **Séries contínuas (WIN$N, WDO$N)**: negócios iguais aos do contrato real, mas **todo negócio vem marcado como compra** e sem bid/ask. **Não têm lado do agressor.**
+- **Contrato real (WINZ26, WDOF27…)**: lado correto, mas só desde perto do início do contrato atual. Contratos vencidos não ficam disponíveis. Histórico com lado precisa ser **gravado diariamente**.
+- **Ações (BBSE3, PETR4…)**: ticks com lado desde jan/2026 (checar a cada ativo).
+- Ações: negócios com flag de compra E venda juntas (1400) saem 100% dentro do spread, num preço que não estava no book (ordem oculta, direto ou RLP). Não são leilão. ~1–5% dos negócios em BBAS3/BBSE3, mas 28% em PSSA3 num trecho de 26/11. Ficam no arquivo `_p` como "inside".
+- Um mesmo milissegundo pode conter compra e venda (~25% dos grupos com rajada no WIN). Agrupar sempre por milissegundo **e** lado.
+- O pacote `MetaTrader5` lê `datetime` sem fuso como horário local e converte para UTC; os ticks vêm em horário do servidor. Passe `tzinfo=timezone.utc`.
+- `copy_rates_from_pos` falha pedindo exatamente `maxbars` barras; use `maxbars - 1`.
 
 ## Estrutura
 - `src/quantlab/data`: MT5 → Parquet com holdout congelado (`data/holdouts.json`)
