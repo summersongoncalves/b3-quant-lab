@@ -57,6 +57,62 @@ def cmd_fetch(args):
     print(f"\nPróximo passo: /ciclo {args.symbol} {args.timeframe} 1 daytrade (ou swing)")
 
 
+def cmd_fetch_ticks(args):
+    from quantlab.data import ticks
+    end = datetime.fromisoformat(args.end).date() if args.end else datetime.now().date()
+    ticks.download(args.symbol, datetime.fromisoformat(args.start).date(), end)
+    stored = ticks.days(args.symbol, include_holdout=True)
+    cut = ticks.freeze_holdout(args.symbol)
+    research = ticks.days(args.symbol)
+    print(f"\nOK: {len(stored)} pregões de ticks de {args.symbol} em data/raw/ticks/")
+    print(f"  Pesquisa: {len(research)} pregões · Holdout (trancado): a partir de {cut:%d/%m/%Y}")
+
+
+def cmd_study_sniper(args):
+    from quantlab.research import sniper_study
+    r = sniper_study.run(args.symbol)
+    print(f"{r['research_days']} pregões · {r['events_per_day']:.0f} snipers/dia · custo {r['cost_round_trip_points']:.2f} pts")
+    for name in ("todos", "aleatório"):
+        row = r["table"][name]
+        print(f"  {name:10} 1min {row['h60']['mean']:+.2f}  5min {row['h300']['mean']:+.2f}  15min {row['h900']['mean']:+.2f}  (t 5min {row['h300']['t_days']:+.1f})")
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_detect_ghost(args):
+    """List the defenses found in one day (works on any stored day, holdout included: detection only)."""
+    import pandas as pd
+    from quantlab.research import ghost_study
+    eps = ghost_study.detect(args.symbol, datetime.fromisoformat(args.day).date())
+    if eps.empty:
+        print("nenhuma defesa encontrada")
+        return
+    hm = lambda s: "" if pd.isna(s) else pd.to_datetime(int(s), unit="s").strftime("%H:%M:%S")
+    for e in eps.itertuples():
+        print(f"{hm(e.since)}–{hm(e.end)}  {e.defense:<11} {e.price:>8.2f}  {e.def_prints:>4} negócios  "
+              f"{e.def_vol:>9,.0f} vol  {e.inside_share:>4.0%} oculto  →  {e.outcome} {hm(e.outcome_sec)}".replace(",", "."))
+
+
+def cmd_study_ghost(args):
+    from quantlab.research import ghost_study
+    r = ghost_study.run(args.symbol)
+    print(f"{r['research_days']} pregões · {r['episodes_per_day']:.1f} defesas/dia · desfechos {r['outcomes']}")
+    for name in ("rompeu (todos)", "aleatório"):
+        row = r["table"][name]
+        print(f"  {name:<15} n={row['h60']['n']:<6} 1min {row['h60']['mean']:+.3f}  5min {row['h300']['mean']:+.3f}  "
+              f"15min {row['h900']['mean']:+.3f}  (t 5min {row['h300']['t_days']:+.1f})")
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s1(args):
+    from quantlab.research import setup_s1
+    r = setup_s1.run()
+    for v in r["variants"]:
+        s = v["summary"]
+        print(f"{v['symbol'][:3]} {v['label']:<42} {s['trades']:>5} ops  acerto {s['win_rate']:.0%}  "
+              f"média {s['avg_points']:+.1f} pts  total R$ {s['total_brl']:,.0f}  Sharpe {s['sharpe']:+.2f}".replace(",", "."))
+    print(f"relatório: {r['report_dir']}")
+
+
 def cmd_info(args):
     full = store.load(args.symbol, args.timeframe, include_holdout=True)
     research = store.load(args.symbol, args.timeframe)
@@ -116,6 +172,28 @@ def main():
     s.add_argument("--start", required=True)
     s.add_argument("--end")
     s.set_defaults(fn=cmd_fetch)
+
+    s = sub.add_parser("fetch-ticks", help="download trade-by-trade history from MT5, compacted per day")
+    s.add_argument("symbol")
+    s.add_argument("--start", required=True)
+    s.add_argument("--end")
+    s.set_defaults(fn=cmd_fetch_ticks)
+
+    s = sub.add_parser("study-sniper", help="event study: price after sweep orders (tick data)")
+    s.add_argument("symbol")
+    s.set_defaults(fn=cmd_study_sniper)
+
+    s = sub.add_parser("detect-ghost", help="list price defenses ('fantasma') found in one day of a stock")
+    s.add_argument("symbol")
+    s.add_argument("day", help="YYYY-MM-DD")
+    s.set_defaults(fn=cmd_detect_ghost)
+
+    s = sub.add_parser("study-s1", help="user setup S1: EMA 9/21 + pullback to VWAP on WIN and WDO, 1 and 5 min")
+    s.set_defaults(fn=cmd_study_s1)
+
+    s = sub.add_parser("study-ghost", help="event study: price after a level defense breaks or holds (stocks)")
+    s.add_argument("symbol")
+    s.set_defaults(fn=cmd_study_ghost)
 
     s = sub.add_parser("info", help="show a stored dataset")
     s.add_argument("symbol")

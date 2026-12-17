@@ -1,0 +1,407 @@
+{
+  "study": "setup_s1",
+  "created": "2026-12-17T12:36:11",
+  "stop_points": {
+    "WIN": 150.0,
+    "WDO": 2.0
+  },
+  "trials": 4,
+  "luck_benchmark_sharpe_daily": 0.2155059926915238,
+  "variants": [
+    {
+      "symbol": "WIN$N",
+      "label": "5 min",
+      "main": true,
+      "period": [
+        "2023-03-28",
+        "2026-02-04"
+      ],
+      "audit": {
+        "days_total": 716,
+        "excluded_partial": 2,
+        "excluded_gap": 8,
+        "gap_cut_points": 2642.100000000003,
+        "days_used": 704,
+        "buy_share": 0.4896551724137931
+      },
+      "summary": {
+        "trades": 1305,
+        "days": 704,
+        "win_rate": 0.4666666666666667,
+        "avg_points": -7.9272030651340994,
+        "avg_brl": -2.0854406130268197,
+        "total_brl": -2721.5,
+        "profit_factor": 0.8740454482343685,
+        "max_drawdown_brl": -3456.0,
+        "sharpe": -1.4094431585741918,
+        "sharpe_daily": -0.0887865734444925,
+        "skew": 0.0756000068905704,
+        "kurtosis": 3.4098950512091424,
+        "t_trades": -2.385256885351855,
+        "reasons": {
+          "stop": 0.503,
+          "alvo": 0.46,
+          "stop (alvo no mesmo candle)": 0.018,
+          "fim do dia": 0.018
+        },
+        "psr": 0.009623187590616807,
+        "dsr": 5.192751207708175e-16
+      },
+      "morning": {
+        "trades": 986,
+        "win_rate": 0.4513184584178499,
+        "avg_points": -12.418864097363084,
+        "total_brl": -2942.0
+      },
+      "afternoon": {
+        "trades": 319,
+        "win_rate": 0.5141065830721003,
+        "avg_points": 5.956112852664577,
+        "total_brl": 220.5
+      },
+      "by_year": {
+        "2023": {
+          "trades": 353,
+          "win_rate": 0.46742209631728043,
+          "avg_points": -9.121813031161473,
+          "total_brl": -820.5
+        },
+        "2024": {
+          "trades": 451,
+          "win_rate": 0.4678492239467849,
+          "avg_points": -7.560975609756097,
+          "total_brl": -907.5
+        },
+        "2025": {
+          "trades": 463,
+          "win_rate": 0.4514038876889849,
+          "avg_points": -13.59611231101512,
+          "total_brl": -1490.5
+        },
+        "2026": {
+          "trades": 38,
+          "win_rate": 0.631578947368421,
+          "avg_points": 67.89473684210526,
+          "total_brl": 497.0
+        }
+      }
+    },
+    {
+      "symbol": "WIN$N",
+      "label": "1 min",
+      "main": true,
+      "period": [
+        "2026-02-10",
+        "2026-09-03"
+      ],
+      "audit": {
+        "days_total": 144,
+        "excluded_partial": 1,
+        "excluded_gap": 2,
+        "gap_cut_points": 4223.900000000006,
+        "days_used": 139,
+        "buy_share": 0.4549019607843137
+      },
+      "summary": {
+        "trades": 510,
+        "days": 139,
+        "win_rate": 0.4411764705882353,
+        "avg_points": -18.42156862745098,
+        "avg_brl": -4.184313725490196,
+        "total_brl": -2134.0,
+        "profit_factor": 0.7605072667078167,
+        "max_drawdown_brl": -2262.5,
+        "sharpe": -4.058046013968817,
+        "sharpe_daily": -0.2556328705194865,
+        "skew": -0.678062916882877,
+        "kurtosis": 4.4332432363684875,
+        "t_trades": -3.0847861913285883,
+        "reasons": {
+          "stop": 0.537,
+          "alvo": 0.441,
+          "stop (alvo no mesmo candle)": 0.014,
+          "fim do dia": 0.008
+        },
+        "psr": 0.0006962087362247436,
+        "dsr": 1.9225389806809945e-09
+      },
+      "morning": {
+        "trades": 385,
+        "win_rate": 0.44935064935064933,
+        "avg_points": -16.155844155844157,
+        "total_brl": -1436.5
+      },
+      "afternoon": {
+        "trades": 125,
+        "win_rate": 0.416,
+        "avg_points": -25.4,
+        "total_brl": -697.5
+      },
+      "by_year": {
+        "2026": {
+          "trades": 510,
+          "win_rate": 0.4411764705882353,
+          "avg_points": -18.42156862745098,
+          "total_brl": -2134.0
+        }
+      }
+    },
+    {
+      "symbol": "WIN$N",
+      "label": "5 min (período do 1 min, saída no 1 min)",
+      "main": false,
+      "period": [
+        "2026-02-10",
+        "2026-09-03"
+      ],
+      "audit": {
+        "days_total": 144,
+        "excluded_partial": 1,
+        "excluded_gap": 2,
+        "gap_cut_points": 4223.900000000006,
+        "days_used": 139,
+        "buy_share": 0.43508771929824563
+      },
+      "summary": {
+        "trades": 285,
+        "days": 139,
+        "win_rate": 0.4245614035087719,
+        "avg_points": -24.210526315789473,
+        "avg_brl": -5.342105263157895,
+        "total_brl": -1522.5,
+        "profit_factor": 0.7016460905349794,
+        "max_drawdown_brl": -1575.5,
+        "sharpe": -3.6889369743898306,
+        "sharpe_daily": -0.23238118658158424,
+        "skew": -0.07981094884507559,
+        "kurtosis": 3.7475604621588148,
+        "t_trades": -2.9810500492340593,
+        "reasons": {
+          "stop": 0.554,
+          "alvo": 0.418,
+          "fim do dia": 0.021,
+          "stop (alvo no mesmo candle)": 0.007
+        },
+        "psr": 0.0034163164058794875,
+        "dsr": null
+      },
+      "morning": {
+        "trades": 211,
+        "win_rate": 0.4218009478672986,
+        "avg_points": -25.09478672985782,
+        "total_brl": -1164.5
+      },
+      "afternoon": {
+        "trades": 74,
+        "win_rate": 0.43243243243243246,
+        "avg_points": -21.68918918918919,
+        "total_brl": -358.0
+      },
+      "by_year": {
+        "2026": {
+          "trades": 285,
+          "win_rate": 0.4245614035087719,
+          "avg_points": -24.210526315789473,
+          "total_brl": -1522.5
+        }
+      }
+    },
+    {
+      "symbol": "WDO$N",
+      "label": "5 min",
+      "main": true,
+      "period": [
+        "2023-04-10",
+        "2026-02-05"
+      ],
+      "audit": {
+        "days_total": 709,
+        "excluded_partial": 2,
+        "excluded_gap": 8,
+        "gap_cut_points": 55.394999999999925,
+        "days_used": 697,
+        "buy_share": 0.5029787234042553
+      },
+      "summary": {
+        "trades": 1175,
+        "days": 697,
+        "win_rate": 0.25872340425531914,
+        "avg_points": -1.1046808510638297,
+        "avg_brl": -13.446808510638299,
+        "total_brl": -15800.000000000002,
+        "profit_factor": 0.3368421936252907,
+        "max_drawdown_brl": -15933.799999999932,
+        "sharpe": -8.871425111926099,
+        "sharpe_daily": -0.5588472528783287,
+        "skew": -0.015695874945798386,
+        "kurtosis": 4.770861142006485,
+        "t_trades": -18.298058761953595,
+        "reasons": {
+          "stop": 0.635,
+          "alvo": 0.258,
+          "stop (alvo no mesmo candle)": 0.105,
+          "fim do dia": 0.003
+        },
+        "psr": 5.897664386931056e-39,
+        "dsr": 7.164180557035546e-73
+      },
+      "morning": {
+        "trades": 871,
+        "win_rate": 0.23765786452353616,
+        "avg_points": -1.156142365097589,
+        "total_brl": -12160.400000000001
+      },
+      "afternoon": {
+        "trades": 304,
+        "win_rate": 0.3190789473684211,
+        "avg_points": -0.9572368421052632,
+        "total_brl": -3639.6000000000004
+      },
+      "by_year": {
+        "2023": {
+          "trades": 323,
+          "win_rate": 0.2631578947368421,
+          "avg_points": -1.068111455108359,
+          "total_brl": -4225.200000000001
+        },
+        "2024": {
+          "trades": 406,
+          "win_rate": 0.24876847290640394,
+          "avg_points": -1.1157635467980296,
+          "total_brl": -5504.4000000000015
+        },
+        "2025": {
+          "trades": 399,
+          "win_rate": 0.2606516290726817,
+          "avg_points": -1.1566416040100251,
+          "total_brl": -5572.600000000001
+        },
+        "2026": {
+          "trades": 47,
+          "win_rate": 0.2978723404255319,
+          "avg_points": -0.8191489361702128,
+          "total_brl": -497.79999999999984
+        }
+      }
+    },
+    {
+      "symbol": "WDO$N",
+      "label": "1 min",
+      "main": true,
+      "period": [
+        "2026-02-13",
+        "2026-09-04"
+      ],
+      "audit": {
+        "days_total": 142,
+        "excluded_partial": 1,
+        "excluded_gap": 2,
+        "gap_cut_points": 55.49999999999994,
+        "days_used": 137,
+        "buy_share": 0.4596949891067538
+      },
+      "summary": {
+        "trades": 459,
+        "days": 137,
+        "win_rate": 0.4662309368191721,
+        "avg_points": -0.3627450980392157,
+        "avg_brl": -6.027450980392158,
+        "total_brl": -2766.6000000000004,
+        "profit_factor": 0.5878742737971101,
+        "max_drawdown_brl": -2619.8000000000015,
+        "sharpe": -6.811551096483211,
+        "sharpe_daily": -0.4290873867596168,
+        "skew": -0.33341238414425584,
+        "kurtosis": 3.6026196252126237,
+        "t_trades": -5.606960047854089,
+        "reasons": {
+          "stop": 0.521,
+          "alvo": 0.466,
+          "stop (alvo no mesmo candle)": 0.013
+        },
+        "psr": 2.0611063607080374e-07,
+        "dsr": 1.4114304272342238e-14
+      },
+      "morning": {
+        "trades": 317,
+        "win_rate": 0.416403785488959,
+        "avg_points": -0.583596214511041,
+        "total_brl": -2610.8
+      },
+      "afternoon": {
+        "trades": 142,
+        "win_rate": 0.5774647887323944,
+        "avg_points": 0.13028169014084506,
+        "total_brl": -155.79999999999987
+      },
+      "by_year": {
+        "2026": {
+          "trades": 459,
+          "win_rate": 0.4662309368191721,
+          "avg_points": -0.3627450980392157,
+          "total_brl": -2766.6000000000004
+        }
+      }
+    },
+    {
+      "symbol": "WDO$N",
+      "label": "5 min (período do 1 min, saída no 1 min)",
+      "main": false,
+      "period": [
+        "2026-02-13",
+        "2026-09-04"
+      ],
+      "audit": {
+        "days_total": 142,
+        "excluded_partial": 1,
+        "excluded_gap": 2,
+        "gap_cut_points": 55.49999999999994,
+        "days_used": 137,
+        "buy_share": 0.5186721991701245
+      },
+      "summary": {
+        "trades": 241,
+        "days": 137,
+        "win_rate": 0.43568464730290457,
+        "avg_points": -0.5124481327800829,
+        "avg_brl": -7.524481327800831,
+        "total_brl": -1813.4,
+        "profit_factor": 0.5127102703283708,
+        "max_drawdown_brl": -1734.4000000000021,
+        "sharpe": -6.573689928469314,
+        "sharpe_daily": -0.4141035415899948,
+        "skew": -0.5739572254088354,
+        "kurtosis": 3.1706543315309705,
+        "t_trades": -5.1474014026430375,
+        "reasons": {
+          "stop": 0.539,
+          "alvo": 0.436,
+          "stop (alvo no mesmo candle)": 0.021,
+          "fim do dia": 0.004
+        },
+        "psr": 8.871803730685361e-08,
+        "dsr": null
+      },
+      "morning": {
+        "trades": 175,
+        "win_rate": 0.4114285714285714,
+        "avg_points": -0.6171428571428571,
+        "total_brl": -1500.0
+      },
+      "afternoon": {
+        "trades": 66,
+        "win_rate": 0.5,
+        "avg_points": -0.23484848484848486,
+        "total_brl": -313.4
+      },
+      "by_year": {
+        "2026": {
+          "trades": 241,
+          "win_rate": 0.43568464730290457,
+          "avg_points": -0.5124481327800829,
+          "total_brl": -1813.4
+        }
+      }
+    }
+  ]
+}
