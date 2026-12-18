@@ -1,0 +1,1952 @@
+{
+  "study": "suporte_resistencia_alvos",
+  "created": "2026-12-17T20:57:07",
+  "params": {
+    "stop_pct": 0.003,
+    "arm_mult": 2,
+    "swing": 2,
+    "capital": 5000.0,
+    "fee_rate": 0.00023
+  },
+  "audit": {
+    "BBAS3": {
+      "days_total": 929,
+      "excluded_partial": 1,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.5857000000000016,
+      "days_used": 917,
+      "period": [
+        "2022-05-03",
+        "2026-01-19"
+      ]
+    },
+    "PETR4": {
+      "days_total": 931,
+      "excluded_partial": 1,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.9913000000000007,
+      "days_used": 919,
+      "period": [
+        "2022-03-02",
+        "2025-11-17"
+      ]
+    },
+    "VALE3": {
+      "days_total": 927,
+      "excluded_partial": 1,
+      "excluded_gap": 10,
+      "gap_cut_points": 1.907499999999997,
+      "days_used": 915,
+      "period": [
+        "2022-04-29",
+        "2026-01-13"
+      ]
+    },
+    "ITUB4": {
+      "days_total": 927,
+      "excluded_partial": 0,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.5400000000000018,
+      "days_used": 915,
+      "period": [
+        "2022-04-29",
+        "2026-01-13"
+      ]
+    },
+    "BBDC4": {
+      "days_total": 926,
+      "excluded_partial": 0,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.40119999999999884,
+      "days_used": 914,
+      "period": [
+        "2022-05-02",
+        "2026-01-13"
+      ]
+    },
+    "B3SA3": {
+      "days_total": 928,
+      "excluded_partial": 0,
+      "excluded_gap": 9,
+      "gap_cut_points": 0.3500000000000014,
+      "days_used": 917,
+      "period": [
+        "2022-04-27",
+        "2026-01-12"
+      ]
+    },
+    "ABEV3": {
+      "days_total": 925,
+      "excluded_partial": 0,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.4276999999999996,
+      "days_used": 913,
+      "period": [
+        "2022-05-03",
+        "2026-01-13"
+      ]
+    },
+    "ITSA4": {
+      "days_total": 925,
+      "excluded_partial": 1,
+      "excluded_gap": 9,
+      "gap_cut_points": 0.11999999999999922,
+      "days_used": 914,
+      "period": [
+        "2022-05-03",
+        "2026-01-13"
+      ]
+    },
+    "WEGE3": {
+      "days_total": 926,
+      "excluded_partial": 1,
+      "excluded_gap": 10,
+      "gap_cut_points": 1.2628000000000026,
+      "days_used": 914,
+      "period": [
+        "2022-05-02",
+        "2026-01-13"
+      ]
+    },
+    "PETR3": {
+      "days_total": 929,
+      "excluded_partial": 1,
+      "excluded_gap": 10,
+      "gap_cut_points": 0.8046000000000028,
+      "days_used": 917,
+      "period": [
+        "2022-04-26",
+        "2026-01-12"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "side": "compra",
+      "mode": "limitada",
+      "source": "fundo marcado",
+      "target": "resistência",
+      "summary": {
+        "trades": 6703,
+        "win_rate": 0.33328360435625837,
+        "avg_pct": -0.13355202458583576,
+        "median_pct": -0.4173431428571299,
+        "total_brl": -44759.96103994285,
+        "profit_factor": 0.5734983663882022,
+        "max_dd_brl": -44765.84246383815,
+        "sharpe": -7.846335361541218,
+        "psr": 8.28188327482874e-64,
+        "t_days": -13.186891621828421,
+        "target_share": 0.2807698045651201,
+        "avg_risk_pct": 0.38713172983241306,
+        "avg_reward_pct": 0.7231733434140549,
+        "reasons": {
+          "stop": 0.616,
+          "alvo": 0.281,
+          "fim do dia": 0.1,
+          "stop (abriu além)": 0.002,
+          "stop (alvo no mesmo candle)": 0.0
+        }
+      },
+      "random": {
+        "trades": 6703,
+        "win_rate": 0.37878561837982994,
+        "avg_pct": -0.09220016881537361,
+        "median_pct": -0.39960881867483744,
+        "total_brl": -30900.886578472473,
+        "profit_factor": 0.6785374095654818,
+        "max_dd_brl": -30999.597284265725,
+        "sharpe": -5.651430992394102,
+        "psr": 3.800427733874681e-24,
+        "t_days": -10.708060611533813,
+        "target_share": 0.27629419662837534,
+        "avg_risk_pct": 0.4149367339005233,
+        "avg_reward_pct": 0.7513891575243088,
+        "reasons": {
+          "stop": 0.521,
+          "alvo": 0.276,
+          "fim do dia": 0.201,
+          "stop (abriu além)": 0.002,
+          "stop (alvo no mesmo candle)": 0.0
+        }
+      },
+      "by": {
+        "manhã": {
+          "trades": 3300,
+          "win_rate": 0.31212121212121213,
+          "avg_pct": -0.1411839682274028,
+          "median_pct": -0.4265748001522703,
+          "total_brl": -23295.35475752146,
+          "profit_factor": 0.576247962289425,
+          "max_dd_brl": -23295.354757521472,
+          "sharpe": -6.086759068370216,
+          "psr": 2.5782003327786637e-36,
+          "t_days": -9.043476758077652,
+          "target_share": 0.28606060606060607,
+          "avg_risk_pct": 0.3867811618753076,
+          "avg_reward_pct": 0.7713434478391313,
+          "reasons": {
+            "stop": 0.671,
+            "alvo": 0.286,
+            "fim do dia": 0.04,
+            "stop (abriu além)": 0.003,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "tarde": {
+          "trades": 3403,
+          "win_rate": 0.35380546576550104,
+          "avg_pct": -0.12615108012001994,
+          "median_pct": -0.40595319531952434,
+          "total_brl": -21464.60628242139,
+          "profit_factor": 0.5704735894960398,
+          "max_dd_brl": -21481.4135824418,
+          "sharpe": -5.617593858747774,
+          "psr": 8.78771100705907e-37,
+          "t_days": -8.834828907518473,
+          "target_share": 0.275639141933588,
+          "avg_risk_pct": 0.38747168700503953,
+          "avg_reward_pct": 0.6764612233427202,
+          "reasons": {
+            "stop": 0.564,
+            "alvo": 0.276,
+            "fim do dia": 0.159,
+            "stop (abriu além)": 0.001,
+            "stop (alvo no mesmo candle)": 0.0
+          }
+        },
+        "1º reteste do nível": {
+          "trades": 5607,
+          "win_rate": 0.33030140895309434,
+          "avg_pct": -0.13439763890311815,
+          "median_pct": -0.418585093167694,
+          "total_brl": -37678.378066489175,
+          "profit_factor": 0.5742017567255497,
+          "max_dd_brl": -37684.25949038444,
+          "sharpe": -7.485540970510415,
+          "psr": 3.067731252004445e-60,
+          "t_days": -11.974431745869405,
+          "target_share": 0.279828785446763,
+          "avg_risk_pct": 0.3868909561560267,
+          "avg_reward_pct": 0.7353872247984148,
+          "reasons": {
+            "stop": 0.622,
+            "alvo": 0.28,
+            "fim do dia": 0.095,
+            "stop (abriu além)": 0.002,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "nível já testado antes": {
+          "trades": 1096,
+          "win_rate": 0.34854014598540145,
+          "avg_pct": -0.12922596666886269,
+          "median_pct": -0.4093495684421651,
+          "total_brl": -7081.582973453675,
+          "profit_factor": 0.5697164745628102,
+          "max_dd_brl": -7086.842146311328,
+          "sharpe": -3.889162546136054,
+          "psr": 2.1694335531091468e-16,
+          "t_days": -7.215061389691569,
+          "target_share": 0.28558394160583944,
+          "avg_risk_pct": 0.3883634980837797,
+          "avg_reward_pct": 0.6606886418427911,
+          "reasons": {
+            "stop": 0.586,
+            "alvo": 0.286,
+            "fim do dia": 0.127,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ano 2022": {
+          "trades": 2050,
+          "win_rate": 0.3019512195121951,
+          "avg_pct": -0.15467459095493716,
+          "median_pct": -0.4555954881050117,
+          "total_brl": -15854.145572881058,
+          "profit_factor": 0.5505362949577832,
+          "max_dd_brl": -15867.710972576517,
+          "sharpe": -3.9188911386067247,
+          "psr": 1.1500209041225088e-29,
+          "t_days": -7.045557915167729,
+          "target_share": 0.26634146341463416,
+          "avg_risk_pct": 0.39578644370648125,
+          "avg_reward_pct": 0.8040945505308303,
+          "reasons": {
+            "stop": 0.668,
+            "alvo": 0.266,
+            "fim do dia": 0.063,
+            "stop (abriu além)": 0.003
+          }
+        },
+        "ano 2023": {
+          "trades": 1942,
+          "win_rate": 0.3321318228630278,
+          "avg_pct": -0.14405064609678483,
+          "median_pct": -0.4344698379081231,
+          "total_brl": -13987.31773599781,
+          "profit_factor": 0.5537682324414399,
+          "max_dd_brl": -13989.915271824682,
+          "sharpe": -4.401376815772371,
+          "psr": 3.1749156965830595e-32,
+          "t_days": -8.786717208087843,
+          "target_share": 0.286302780638517,
+          "avg_risk_pct": 0.39050111352687844,
+          "avg_reward_pct": 0.7161080181406514,
+          "reasons": {
+            "stop": 0.628,
+            "alvo": 0.286,
+            "fim do dia": 0.083,
+            "stop (abriu além)": 0.003
+          }
+        },
+        "ano 2024": {
+          "trades": 1227,
+          "win_rate": 0.35207823960880197,
+          "avg_pct": -0.11384524096807067,
+          "median_pct": -0.3963662169265739,
+          "total_brl": -6984.4055333911365,
+          "profit_factor": 0.5998826306683678,
+          "max_dd_brl": -7010.940308982052,
+          "sharpe": -3.145915547966151,
+          "psr": 1.7519793334206804e-12,
+          "t_days": -5.668060328475529,
+          "target_share": 0.2885085574572127,
+          "avg_risk_pct": 0.38195326687355985,
+          "avg_reward_pct": 0.6539874724993042,
+          "reasons": {
+            "stop": 0.566,
+            "alvo": 0.289,
+            "fim do dia": 0.143,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2025": {
+          "trades": 1440,
+          "win_rate": 0.3638888888888889,
+          "avg_pct": -0.10559275917308361,
+          "median_pct": -0.39799726498044485,
+          "total_brl": -7602.678660462019,
+          "profit_factor": 0.6243501503857178,
+          "max_dd_brl": -7637.830986751336,
+          "sharpe": -2.9237237389333846,
+          "psr": 5.2030622230680285e-14,
+          "t_days": -4.986209747897578,
+          "target_share": 0.2881944444444444,
+          "avg_risk_pct": 0.37537217775998355,
+          "avg_reward_pct": 0.6790641419226782,
+          "reasons": {
+            "stop": 0.571,
+            "alvo": 0.288,
+            "fim do dia": 0.139,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2026": {
+          "trades": 44,
+          "win_rate": 0.3181818181818182,
+          "avg_pct": -0.15064251691401268,
+          "median_pct": -0.38794103513797384,
+          "total_brl": -331.413537210828,
+          "profit_factor": 0.4766383535396525,
+          "max_dd_brl": -331.41353721082794,
+          "sharpe": -0.8724638601008169,
+          "psr": 0.0020720127966121467,
+          "t_days": -2.959423310372713,
+          "target_share": 0.25,
+          "avg_risk_pct": 0.3644549675214995,
+          "avg_reward_pct": 0.6377347264036346,
+          "reasons": {
+            "stop": 0.614,
+            "alvo": 0.25,
+            "fim do dia": 0.136
+          }
+        },
+        "BBAS3": {
+          "trades": 564,
+          "win_rate": 0.36347517730496454,
+          "avg_pct": -0.09802263143544401,
+          "median_pct": -0.44750294882536523,
+          "total_brl": -2764.2382064795215,
+          "profit_factor": 0.6647069503013707,
+          "max_dd_brl": -2883.8118133668954,
+          "sharpe": -2.2572970200396156,
+          "psr": 1.04546769561049e-05,
+          "t_days": -4.427811733122988,
+          "target_share": 0.3067375886524823,
+          "avg_risk_pct": 0.38051555528615905,
+          "avg_reward_pct": 0.6996685316745369,
+          "reasons": {
+            "stop": 0.58,
+            "alvo": 0.307,
+            "fim do dia": 0.112,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "PETR4": {
+          "trades": 828,
+          "win_rate": 0.3176328502415459,
+          "avg_pct": -0.13788744067190745,
+          "median_pct": -0.4305202525221431,
+          "total_brl": -5708.540043816968,
+          "profit_factor": 0.566602755819153,
+          "max_dd_brl": -5738.350224083978,
+          "sharpe": -3.6219701974465863,
+          "psr": 1.0330473666292286e-13,
+          "t_days": -5.552798137010192,
+          "target_share": 0.27294685990338163,
+          "avg_risk_pct": 0.37887106162610495,
+          "avg_reward_pct": 0.7616189974713333,
+          "reasons": {
+            "stop": 0.647,
+            "alvo": 0.273,
+            "fim do dia": 0.079,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "VALE3": {
+          "trades": 555,
+          "win_rate": 0.3081081081081081,
+          "avg_pct": -0.11329611347711184,
+          "median_pct": -0.3830200573065831,
+          "total_brl": -3143.9671489898533,
+          "profit_factor": 0.5615492402289697,
+          "max_dd_brl": -3143.967148989854,
+          "sharpe": -3.122273972666352,
+          "psr": 2.585614497508096e-09,
+          "t_days": -5.281551559122724,
+          "target_share": 0.23243243243243245,
+          "avg_risk_pct": 0.3251271457372836,
+          "avg_reward_pct": 0.6983644036838851,
+          "reasons": {
+            "stop": 0.641,
+            "alvo": 0.232,
+            "fim do dia": 0.126
+          }
+        },
+        "ITUB4": {
+          "trades": 565,
+          "win_rate": 0.3752212389380531,
+          "avg_pct": -0.08286450074130111,
+          "median_pct": -0.4284674827850093,
+          "total_brl": -2340.9221459417563,
+          "profit_factor": 0.6960911744694834,
+          "max_dd_brl": -2478.6016951935376,
+          "sharpe": -2.1329315941061155,
+          "psr": 2.0920565455139377e-05,
+          "t_days": -4.1685198124801754,
+          "target_share": 0.31327433628318585,
+          "avg_risk_pct": 0.37105252090072594,
+          "avg_reward_pct": 0.6706320999969217,
+          "reasons": {
+            "stop": 0.559,
+            "alvo": 0.313,
+            "fim do dia": 0.127
+          }
+        },
+        "BBDC4": {
+          "trades": 605,
+          "win_rate": 0.343801652892562,
+          "avg_pct": -0.1671118349587539,
+          "median_pct": -0.5092138996138897,
+          "total_brl": -5055.133007502305,
+          "profit_factor": 0.511833059237976,
+          "max_dd_brl": -5075.7635120894665,
+          "sharpe": -3.8702351606760472,
+          "psr": 1.020811920413652e-13,
+          "t_days": -7.911259891106729,
+          "target_share": 0.2859504132231405,
+          "avg_risk_pct": 0.4252541468787163,
+          "avg_reward_pct": 0.6884511783924868,
+          "reasons": {
+            "stop": 0.597,
+            "alvo": 0.286,
+            "fim do dia": 0.112,
+            "stop (alvo no mesmo candle)": 0.003,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "B3SA3": {
+          "trades": 1081,
+          "win_rate": 0.3191489361702128,
+          "avg_pct": -0.1840726382949541,
+          "median_pct": -0.530150121065365,
+          "total_brl": -9949.12609984227,
+          "profit_factor": 0.5038829491714576,
+          "max_dd_brl": -9949.126099842264,
+          "sharpe": -5.17539175046441,
+          "psr": 4.680112111103941e-24,
+          "t_days": -9.746965529167912,
+          "target_share": 0.28307123034227566,
+          "avg_risk_pct": 0.4286001616266035,
+          "avg_reward_pct": 0.7855587330776774,
+          "reasons": {
+            "stop": 0.654,
+            "alvo": 0.283,
+            "fim do dia": 0.061,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ABEV3": {
+          "trades": 506,
+          "win_rate": 0.3695652173913043,
+          "avg_pct": -0.13049665406254254,
+          "median_pct": -0.5042597402597304,
+          "total_brl": -3301.565347782326,
+          "profit_factor": 0.5938000620892372,
+          "max_dd_brl": -3378.1575138647786,
+          "sharpe": -2.744807089328713,
+          "psr": 5.369760347878866e-08,
+          "t_days": -5.301959872985035,
+          "target_share": 0.3221343873517787,
+          "avg_risk_pct": 0.4109844705061751,
+          "avg_reward_pct": 0.6632189044767153,
+          "reasons": {
+            "stop": 0.573,
+            "alvo": 0.322,
+            "fim do dia": 0.105
+          }
+        },
+        "ITSA4": {
+          "trades": 261,
+          "win_rate": 0.3793103448275862,
+          "avg_pct": -0.21800487527910614,
+          "median_pct": -0.5578276450511837,
+          "total_brl": -2844.9636223923353,
+          "profit_factor": 0.43020681522886883,
+          "max_dd_brl": -2857.220431090412,
+          "sharpe": -3.1133422003627165,
+          "psr": 8.51669111527973e-12,
+          "t_days": -6.46871557602321,
+          "target_share": 0.32567049808429116,
+          "avg_risk_pct": 0.4990677204651718,
+          "avg_reward_pct": 0.5865721719146788,
+          "reasons": {
+            "stop": 0.517,
+            "alvo": 0.326,
+            "fim do dia": 0.149,
+            "stop (abriu além)": 0.008
+          }
+        },
+        "WEGE3": {
+          "trades": 863,
+          "win_rate": 0.2989571263035921,
+          "avg_pct": -0.1059659070168748,
+          "median_pct": -0.40179003558717613,
+          "total_brl": -4572.428887778147,
+          "profit_factor": 0.6188569609044511,
+          "max_dd_brl": -4798.705478071479,
+          "sharpe": -3.160154899268859,
+          "psr": 1.0218631824412438e-09,
+          "t_days": -5.176026634988917,
+          "target_share": 0.24449594438006952,
+          "avg_risk_pct": 0.3409696713646173,
+          "avg_reward_pct": 0.7266767512361975,
+          "reasons": {
+            "stop": 0.648,
+            "alvo": 0.244,
+            "fim do dia": 0.102,
+            "stop (abriu além)": 0.006
+          }
+        },
+        "PETR3": {
+          "trades": 875,
+          "win_rate": 0.32685714285714285,
+          "avg_pct": -0.11609317781525418,
+          "median_pct": -0.42730053394355993,
+          "total_brl": -5079.07652941737,
+          "profit_factor": 0.6131907219454924,
+          "max_dd_brl": -5135.249579798515,
+          "sharpe": -3.2994521744471466,
+          "psr": 7.000661540258705e-11,
+          "t_days": -5.397332322292207,
+          "target_share": 0.27314285714285713,
+          "avg_risk_pct": 0.36968063494922565,
+          "avg_reward_pct": 0.7705027044053474,
+          "reasons": {
+            "stop": 0.623,
+            "alvo": 0.273,
+            "fim do dia": 0.101,
+            "stop (abriu além)": 0.003
+          }
+        }
+      }
+    },
+    {
+      "side": "venda",
+      "mode": "limitada",
+      "source": "fundo marcado",
+      "target": "resistência",
+      "summary": {
+        "trades": 6756,
+        "win_rate": 0.3359976317347543,
+        "avg_pct": -0.1344777978920058,
+        "median_pct": -0.4196094013694647,
+        "total_brl": -45426.60012791957,
+        "profit_factor": 0.5735252322049069,
+        "max_dd_brl": -45474.15021948639,
+        "sharpe": -8.195939203535485,
+        "psr": 3.104129889418495e-68,
+        "t_days": -11.775012719775132,
+        "target_share": 0.28093546477205444,
+        "avg_risk_pct": 0.3882733000739667,
+        "avg_reward_pct": 0.7189690464937427,
+        "reasons": {
+          "stop": 0.622,
+          "alvo": 0.281,
+          "fim do dia": 0.095,
+          "stop (abriu além)": 0.001,
+          "stop (alvo no mesmo candle)": 0.001
+        }
+      },
+      "random": {
+        "trades": 6756,
+        "win_rate": 0.38099467140319715,
+        "avg_pct": -0.09758174870006024,
+        "median_pct": -0.40208712759977094,
+        "total_brl": -32963.114710880356,
+        "profit_factor": 0.6635558173366792,
+        "max_dd_brl": -33142.44362595304,
+        "sharpe": -5.9636589645539235,
+        "psr": 1.2813059427619573e-27,
+        "t_days": -11.664291104136252,
+        "target_share": 0.27412670219064533,
+        "avg_risk_pct": 0.41671229194540765,
+        "avg_reward_pct": 0.7474190669576546,
+        "reasons": {
+          "stop": 0.523,
+          "alvo": 0.274,
+          "fim do dia": 0.201,
+          "stop (abriu além)": 0.001,
+          "stop (alvo no mesmo candle)": 0.0
+        }
+      },
+      "by": {
+        "manhã": {
+          "trades": 3310,
+          "win_rate": 0.3054380664652568,
+          "avg_pct": -0.14919242840895014,
+          "median_pct": -0.42930332888367084,
+          "total_brl": -24691.346901681252,
+          "profit_factor": 0.558275690775572,
+          "max_dd_brl": -24883.934003736704,
+          "sharpe": -6.395960218087763,
+          "psr": 2.110282613963708e-41,
+          "t_days": -8.821745572487611,
+          "target_share": 0.2824773413897281,
+          "avg_risk_pct": 0.38744900624105344,
+          "avg_reward_pct": 0.7633484915002099,
+          "reasons": {
+            "stop": 0.68,
+            "alvo": 0.282,
+            "fim do dia": 0.035,
+            "stop (abriu além)": 0.002,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "tarde": {
+          "trades": 3446,
+          "win_rate": 0.365351131746953,
+          "avg_pct": -0.12034389568333326,
+          "median_pct": -0.40603849302324213,
+          "total_brl": -20735.253226238317,
+          "profit_factor": 0.5903650699956243,
+          "max_dd_brl": -20708.437785061862,
+          "sharpe": -5.539534627880506,
+          "psr": 3.1780206469204086e-34,
+          "t_days": -7.345121364367179,
+          "target_share": 0.279454439930354,
+          "avg_risk_pct": 0.38906506228724097,
+          "avg_reward_pct": 0.6763410827759814,
+          "reasons": {
+            "stop": 0.566,
+            "alvo": 0.279,
+            "fim do dia": 0.154,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.0
+          }
+        },
+        "1º reteste do nível": {
+          "trades": 5569,
+          "win_rate": 0.3300413000538696,
+          "avg_pct": -0.13817717412762406,
+          "median_pct": -0.4222620689655092,
+          "total_brl": -38475.43413583692,
+          "profit_factor": 0.5671897134081985,
+          "max_dd_brl": -38551.4376460704,
+          "sharpe": -7.736861503750363,
+          "psr": 8.042235133117622e-64,
+          "t_days": -10.55540414600098,
+          "target_share": 0.28048123541030706,
+          "avg_risk_pct": 0.38801779620930993,
+          "avg_reward_pct": 0.7303872512726695,
+          "reasons": {
+            "stop": 0.633,
+            "alvo": 0.28,
+            "fim do dia": 0.085,
+            "stop (abriu além)": 0.001,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "nível já testado antes": {
+          "trades": 1187,
+          "win_rate": 0.36394271272114576,
+          "avg_pct": -0.11712158369136727,
+          "median_pct": -0.4067217928902459,
+          "total_brl": -6951.165992082649,
+          "profit_factor": 0.6054897917494582,
+          "max_dd_brl": -6957.045363462998,
+          "sharpe": -3.6474058468575703,
+          "psr": 1.8112059514705926e-13,
+          "t_days": -6.267889694772733,
+          "target_share": 0.2830665543386689,
+          "avg_risk_pct": 0.3894720372452169,
+          "avg_reward_pct": 0.6653987159007834,
+          "reasons": {
+            "stop": 0.57,
+            "alvo": 0.283,
+            "fim do dia": 0.145,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2022": {
+          "trades": 1997,
+          "win_rate": 0.313970956434652,
+          "avg_pct": -0.14685677374989134,
+          "median_pct": -0.45867870036102043,
+          "total_brl": -14663.64885892665,
+          "profit_factor": 0.5694204723915759,
+          "max_dd_brl": -14700.344467840336,
+          "sharpe": -4.1892754972790165,
+          "psr": 4.168833309675114e-32,
+          "t_days": -6.723879149192405,
+          "target_share": 0.2784176264396595,
+          "avg_risk_pct": 0.3961440344437732,
+          "avg_reward_pct": 0.7999717721319375,
+          "reasons": {
+            "stop": 0.665,
+            "alvo": 0.278,
+            "fim do dia": 0.054,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2023": {
+          "trades": 2012,
+          "win_rate": 0.3389662027833002,
+          "avg_pct": -0.1355863224719572,
+          "median_pct": -0.43807688888797636,
+          "total_brl": -13639.984040678892,
+          "profit_factor": 0.5781273978613019,
+          "max_dd_brl": -13889.659345478169,
+          "sharpe": -3.7295241655953135,
+          "psr": 6.682779966450887e-22,
+          "t_days": -5.345988442633406,
+          "target_share": 0.2932405566600398,
+          "avg_risk_pct": 0.3923704632309763,
+          "avg_reward_pct": 0.7181106877852393,
+          "reasons": {
+            "stop": 0.623,
+            "alvo": 0.293,
+            "fim do dia": 0.082,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ano 2024": {
+          "trades": 1261,
+          "win_rate": 0.35051546391752575,
+          "avg_pct": -0.1238576975413106,
+          "median_pct": -0.4028328759604705,
+          "total_brl": -7809.2278299796335,
+          "profit_factor": 0.5757651757828419,
+          "max_dd_brl": -7923.978290321752,
+          "sharpe": -3.769314704113707,
+          "psr": 2.4535703949793333e-20,
+          "t_days": -5.262060608321327,
+          "target_share": 0.2751784298176051,
+          "avg_risk_pct": 0.3832903977273565,
+          "avg_reward_pct": 0.6492974207997743,
+          "reasons": {
+            "stop": 0.582,
+            "alvo": 0.275,
+            "fim do dia": 0.141,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2025": {
+          "trades": 1445,
+          "win_rate": 0.3480968858131488,
+          "avg_pct": -0.1266616575198677,
+          "median_pct": -0.40274721355326926,
+          "total_brl": -9151.30475581044,
+          "profit_factor": 0.5679470680974891,
+          "max_dd_brl": -9157.24859996911,
+          "sharpe": -3.5144253877960874,
+          "psr": 8.474290779652733e-22,
+          "t_days": -6.429254003059312,
+          "target_share": 0.27197231833910035,
+          "avg_risk_pct": 0.37665881840646065,
+          "avg_reward_pct": 0.6697863845467235,
+          "reasons": {
+            "stop": 0.597,
+            "alvo": 0.272,
+            "fim do dia": 0.13,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2026": {
+          "trades": 41,
+          "win_rate": 0.3902439024390244,
+          "avg_pct": -0.07923641098729332,
+          "median_pct": -0.37843485775061714,
+          "total_brl": -162.43464252395134,
+          "profit_factor": 0.6992600397813605,
+          "max_dd_brl": -199.69601324591042,
+          "sharpe": -0.7368365196414998,
+          "psr": 0.018119310387907258,
+          "t_days": -0.6621335364966208,
+          "target_share": 0.2926829268292683,
+          "avg_risk_pct": 0.3664444478840881,
+          "avg_reward_pct": 0.6918822449223122,
+          "reasons": {
+            "stop": 0.537,
+            "alvo": 0.293,
+            "fim do dia": 0.171
+          }
+        },
+        "BBAS3": {
+          "trades": 580,
+          "win_rate": 0.3586206896551724,
+          "avg_pct": -0.12629297566118225,
+          "median_pct": -0.4486893473033732,
+          "total_brl": -3662.4962941742847,
+          "profit_factor": 0.5739376896969103,
+          "max_dd_brl": -3671.8648662694777,
+          "sharpe": -3.1635711982240493,
+          "psr": 4.197572950308749e-10,
+          "t_days": -6.490844618336829,
+          "target_share": 0.2913793103448276,
+          "avg_risk_pct": 0.3823268098545567,
+          "avg_reward_pct": 0.6875660862077893,
+          "reasons": {
+            "stop": 0.597,
+            "alvo": 0.291,
+            "fim do dia": 0.112
+          }
+        },
+        "PETR4": {
+          "trades": 807,
+          "win_rate": 0.3073110285006196,
+          "avg_pct": -0.1487834322642782,
+          "median_pct": -0.43354948925679115,
+          "total_brl": -6003.411491863626,
+          "profit_factor": 0.5371736563964666,
+          "max_dd_brl": -6136.376572821786,
+          "sharpe": -4.120777774802661,
+          "psr": 8.031468387052388e-16,
+          "t_days": -7.218038189225453,
+          "target_share": 0.2552664188351921,
+          "avg_risk_pct": 0.377664722453465,
+          "avg_reward_pct": 0.7511831303233558,
+          "reasons": {
+            "stop": 0.653,
+            "alvo": 0.255,
+            "fim do dia": 0.092
+          }
+        },
+        "VALE3": {
+          "trades": 532,
+          "win_rate": 0.33646616541353386,
+          "avg_pct": -0.08605800590639365,
+          "median_pct": -0.38256401844438226,
+          "total_brl": -2289.1429571100707,
+          "profit_factor": 0.6525482882456229,
+          "max_dd_brl": -2344.7076014714794,
+          "sharpe": -2.3335383257246187,
+          "psr": 7.816652639005646e-06,
+          "t_days": -4.357598796310359,
+          "target_share": 0.2462406015037594,
+          "avg_risk_pct": 0.325066875347851,
+          "avg_reward_pct": 0.697863330659405,
+          "reasons": {
+            "stop": 0.62,
+            "alvo": 0.246,
+            "fim do dia": 0.132,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ITUB4": {
+          "trades": 563,
+          "win_rate": 0.3428063943161634,
+          "avg_pct": -0.11016954229512874,
+          "median_pct": -0.4307038461538607,
+          "total_brl": -3101.2726156078734,
+          "profit_factor": 0.6111442402678368,
+          "max_dd_brl": -3206.1586319036546,
+          "sharpe": -2.7540183830433667,
+          "psr": 5.449506971634144e-08,
+          "t_days": -5.5384578688628645,
+          "target_share": 0.28063943161634103,
+          "avg_risk_pct": 0.37138284245296993,
+          "avg_reward_pct": 0.6670782099021809,
+          "reasons": {
+            "stop": 0.575,
+            "alvo": 0.281,
+            "fim do dia": 0.142,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "BBDC4": {
+          "trades": 619,
+          "win_rate": 0.3683360258481422,
+          "avg_pct": -0.14598765298462807,
+          "median_pct": -0.5133971962616722,
+          "total_brl": -4518.317859874239,
+          "profit_factor": 0.5706794523723006,
+          "max_dd_brl": -4685.9817018425865,
+          "sharpe": -3.4251689248513784,
+          "psr": 5.864297261723768e-12,
+          "t_days": -6.844838433917268,
+          "target_share": 0.2972536348949919,
+          "avg_risk_pct": 0.42799383673462016,
+          "avg_reward_pct": 0.7027570014101723,
+          "reasons": {
+            "stop": 0.596,
+            "alvo": 0.297,
+            "fim do dia": 0.107
+          }
+        },
+        "B3SA3": {
+          "trades": 1093,
+          "win_rate": 0.3412625800548948,
+          "avg_pct": -0.14968442105331525,
+          "median_pct": -0.5285368711233651,
+          "total_brl": -8180.253610563678,
+          "profit_factor": 0.5854192503547964,
+          "max_dd_brl": -8226.760813311088,
+          "sharpe": -4.283988007805589,
+          "psr": 1.6351285216041008e-15,
+          "t_days": -7.826170906885419,
+          "target_share": 0.31655992680695333,
+          "avg_risk_pct": 0.42895102102283905,
+          "avg_reward_pct": 0.7906681366687328,
+          "reasons": {
+            "stop": 0.633,
+            "alvo": 0.317,
+            "fim do dia": 0.048,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ABEV3": {
+          "trades": 529,
+          "win_rate": 0.3497164461247637,
+          "avg_pct": -0.15917544472695147,
+          "median_pct": -0.5087124132613625,
+          "total_brl": -4210.1905130278665,
+          "profit_factor": 0.5239974260948436,
+          "max_dd_brl": -4235.062079222061,
+          "sharpe": -3.462278966647229,
+          "psr": 2.1326610239997653e-11,
+          "t_days": -7.126523185261087,
+          "target_share": 0.27599243856332706,
+          "avg_risk_pct": 0.4133765064926161,
+          "avg_reward_pct": 0.6573036279271358,
+          "reasons": {
+            "stop": 0.595,
+            "alvo": 0.276,
+            "fim do dia": 0.125,
+            "stop (abriu além)": 0.002,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ITSA4": {
+          "trades": 278,
+          "win_rate": 0.36330935251798563,
+          "avg_pct": -0.23059679532023897,
+          "median_pct": -0.5806149514929096,
+          "total_brl": -3205.2954549513224,
+          "profit_factor": 0.42628990484401125,
+          "max_dd_brl": -3270.27454471037,
+          "sharpe": -3.3590672744077064,
+          "psr": 1.5067166028594425e-12,
+          "t_days": -7.62484082400462,
+          "target_share": 0.33093525179856115,
+          "avg_risk_pct": 0.5013053864913631,
+          "avg_reward_pct": 0.583375991010193,
+          "reasons": {
+            "stop": 0.554,
+            "alvo": 0.331,
+            "fim do dia": 0.115
+          }
+        },
+        "WEGE3": {
+          "trades": 892,
+          "win_rate": 0.3183856502242152,
+          "avg_pct": -0.09726570052589886,
+          "median_pct": -0.4010703634671956,
+          "total_brl": -4338.05024345509,
+          "profit_factor": 0.6453899045709627,
+          "max_dd_brl": -4508.160823804138,
+          "sharpe": -3.1034293843039102,
+          "psr": 1.968934216970937e-09,
+          "t_days": -5.779242138391903,
+          "target_share": 0.2645739910313901,
+          "avg_risk_pct": 0.33980720761991634,
+          "avg_reward_pct": 0.7347703943794145,
+          "reasons": {
+            "stop": 0.651,
+            "alvo": 0.265,
+            "fim do dia": 0.082,
+            "stop (abriu além)": 0.001,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "PETR3": {
+          "trades": 863,
+          "win_rate": 0.31402085747392816,
+          "avg_pct": -0.13715339715623448,
+          "median_pct": -0.4313213483146214,
+          "total_brl": -5918.169087291517,
+          "profit_factor": 0.5604617748570039,
+          "max_dd_brl": -6023.099477755854,
+          "sharpe": -4.093641583516753,
+          "psr": 1.9937342396677667e-15,
+          "t_days": -7.255293991126651,
+          "target_share": 0.2665121668597914,
+          "avg_risk_pct": 0.3704595215355737,
+          "avg_reward_pct": 0.7427801206743697,
+          "reasons": {
+            "stop": 0.651,
+            "alvo": 0.267,
+            "fim do dia": 0.076,
+            "stop (abriu além)": 0.006
+          }
+        }
+      }
+    },
+    {
+      "side": "compra",
+      "mode": "limitada",
+      "source": "fundo marcado",
+      "target": "1:1",
+      "summary": {
+        "trades": 7360,
+        "win_rate": 0.45040760869565216,
+        "avg_pct": -0.1114316885466429,
+        "median_pct": -0.3883625614913908,
+        "total_brl": -41006.861385164586,
+        "profit_factor": 0.5789097943905668,
+        "max_dd_brl": -41025.01494490273,
+        "sharpe": -8.269538589882877,
+        "psr": 1.7392683413375075e-76,
+        "t_days": -14.650600384468191,
+        "target_share": 0.44021739130434784,
+        "avg_risk_pct": 0.3882858476769481,
+        "avg_reward_pct": 0.3882858476769481,
+        "reasons": {
+          "stop": 0.519,
+          "alvo": 0.44,
+          "fim do dia": 0.037,
+          "stop (alvo no mesmo candle)": 0.002,
+          "stop (abriu além)": 0.001
+        }
+      },
+      "random": {
+        "trades": 7360,
+        "win_rate": 0.4801630434782609,
+        "avg_pct": -0.07505214523241,
+        "median_pct": -0.12253764335245998,
+        "total_brl": -27619.18944552688,
+        "profit_factor": 0.6964852242213267,
+        "max_dd_brl": -27610.665921954223,
+        "sharpe": -6.0586951624763214,
+        "psr": 1.2967200463186333e-30,
+        "t_days": -12.105002576873728,
+        "target_share": 0.45040760869565216,
+        "avg_risk_pct": 0.41717602119688824,
+        "avg_reward_pct": 0.4171760211968881,
+        "reasons": {
+          "alvo": 0.45,
+          "stop": 0.446,
+          "fim do dia": 0.1,
+          "stop (abriu além)": 0.002,
+          "stop (alvo no mesmo candle)": 0.0
+        }
+      },
+      "by": {
+        "manhã": {
+          "trades": 3550,
+          "win_rate": 0.443943661971831,
+          "avg_pct": -0.1215220620284931,
+          "median_pct": -0.39626393097095663,
+          "total_brl": -21570.16601005753,
+          "profit_factor": 0.557372167940725,
+          "max_dd_brl": -21608.65856070725,
+          "sharpe": -6.821474667372988,
+          "psr": 3.031730711986613e-53,
+          "t_days": -11.160331611932973,
+          "target_share": 0.44197183098591547,
+          "avg_risk_pct": 0.38828654656588424,
+          "avg_reward_pct": 0.38828654656588424,
+          "reasons": {
+            "stop": 0.546,
+            "alvo": 0.442,
+            "fim do dia": 0.006,
+            "stop (alvo no mesmo candle)": 0.004,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "tarde": {
+          "trades": 3810,
+          "win_rate": 0.45643044619422574,
+          "avg_pct": -0.1020298969821893,
+          "median_pct": -0.37577375419282977,
+          "total_brl": -19436.69537510706,
+          "profit_factor": 0.6004835072275376,
+          "max_dd_brl": -19454.8489348452,
+          "sharpe": -5.626342202245294,
+          "psr": 1.0274510365047054e-36,
+          "t_days": -8.976066200326834,
+          "target_share": 0.4385826771653543,
+          "avg_risk_pct": 0.38828519648122023,
+          "avg_reward_pct": 0.38828519648122023,
+          "reasons": {
+            "stop": 0.493,
+            "alvo": 0.439,
+            "fim do dia": 0.066,
+            "stop (abriu além)": 0.001,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "1º reteste do nível": {
+          "trades": 5908,
+          "win_rate": 0.4480365605958023,
+          "avg_pct": -0.1140616195673467,
+          "median_pct": -0.38914981758673595,
+          "total_brl": -33693.80242019422,
+          "profit_factor": 0.5711063520308404,
+          "max_dd_brl": -33711.955979932354,
+          "sharpe": -7.967849987246027,
+          "psr": 1.6349665958414933e-75,
+          "t_days": -13.166480024343059,
+          "target_share": 0.43771157752200407,
+          "avg_risk_pct": 0.38761724438968537,
+          "avg_reward_pct": 0.38761724438968537,
+          "reasons": {
+            "stop": 0.523,
+            "alvo": 0.438,
+            "fim do dia": 0.036,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "nível já testado antes": {
+          "trades": 1452,
+          "win_rate": 0.46005509641873277,
+          "avg_pct": -0.10073083973788388,
+          "median_pct": -0.38504052799736166,
+          "total_brl": -7313.058964970371,
+          "profit_factor": 0.6114786467178839,
+          "max_dd_brl": -7355.518666431967,
+          "sharpe": -4.072857677537873,
+          "psr": 4.553022599940535e-17,
+          "t_days": -7.699300769902988,
+          "target_share": 0.45041322314049587,
+          "avg_risk_pct": 0.39100630788435037,
+          "avg_reward_pct": 0.39100630788435037,
+          "reasons": {
+            "stop": 0.503,
+            "alvo": 0.45,
+            "fim do dia": 0.043,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ano 2022": {
+          "trades": 2305,
+          "win_rate": 0.43427331887201737,
+          "avg_pct": -0.13194741967542326,
+          "median_pct": -0.39999038947899207,
+          "total_brl": -15206.940117592527,
+          "profit_factor": 0.5383379840552265,
+          "max_dd_brl": -15225.093677330662,
+          "sharpe": -4.335989533623419,
+          "psr": 4.760307224372963e-44,
+          "t_days": -8.281598435080058,
+          "target_share": 0.43253796095444685,
+          "avg_risk_pct": 0.397151551675177,
+          "avg_reward_pct": 0.39715155167517696,
+          "reasons": {
+            "stop": 0.551,
+            "alvo": 0.433,
+            "fim do dia": 0.011,
+            "stop (alvo no mesmo candle)": 0.003,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ano 2023": {
+          "trades": 2170,
+          "win_rate": 0.44746543778801845,
+          "avg_pct": -0.11887042347282728,
+          "median_pct": -0.4000799619459655,
+          "total_brl": -12897.44094680176,
+          "profit_factor": 0.5645500093471992,
+          "max_dd_brl": -12897.440946801764,
+          "sharpe": -4.56128614083082,
+          "psr": 2.3416967586460766e-43,
+          "t_days": -9.618443056803638,
+          "target_share": 0.4410138248847926,
+          "avg_risk_pct": 0.3927861600213134,
+          "avg_reward_pct": 0.39278616002131334,
+          "reasons": {
+            "stop": 0.525,
+            "alvo": 0.441,
+            "fim do dia": 0.029,
+            "stop (abriu além)": 0.002,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ano 2024": {
+          "trades": 1310,
+          "win_rate": 0.466412213740458,
+          "avg_pct": -0.08853454858990485,
+          "median_pct": -0.23842913630145784,
+          "total_brl": -5799.012932638769,
+          "profit_factor": 0.6339117890034075,
+          "max_dd_brl": -5865.703240962056,
+          "sharpe": -2.9482921329808196,
+          "psr": 1.5868943230601724e-11,
+          "t_days": -5.541950786813295,
+          "target_share": 0.44732824427480916,
+          "avg_risk_pct": 0.381424764507296,
+          "avg_reward_pct": 0.38142476450729607,
+          "reasons": {
+            "stop": 0.485,
+            "alvo": 0.447,
+            "fim do dia": 0.066,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ano 2025": {
+          "trades": 1529,
+          "win_rate": 0.4650098103335513,
+          "avg_pct": -0.09008422843181675,
+          "median_pct": -0.34873126419378614,
+          "total_brl": -6886.93926361239,
+          "profit_factor": 0.6266483761106831,
+          "max_dd_brl": -6945.137707055394,
+          "sharpe": -3.049503684790574,
+          "psr": 5.069386045695783e-13,
+          "t_days": -6.3731568713794955,
+          "target_share": 0.44408109875735774,
+          "avg_risk_pct": 0.37512629915496887,
+          "avg_reward_pct": 0.37512629915496887,
+          "reasons": {
+            "stop": 0.492,
+            "alvo": 0.444,
+            "fim do dia": 0.062,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2026": {
+          "trades": 46,
+          "win_rate": 0.45652173913043476,
+          "avg_pct": -0.0941426628344089,
+          "median_pct": -0.2527935162151672,
+          "total_brl": -216.52812451914042,
+          "profit_factor": 0.5972829816736946,
+          "max_dd_brl": -216.52812451914042,
+          "sharpe": -0.6732985818792023,
+          "psr": 0.07045923364328342,
+          "t_days": -1.7027022370944662,
+          "target_share": 0.45652173913043476,
+          "avg_risk_pct": 0.3645433072239093,
+          "avg_reward_pct": 0.3645433072239093,
+          "reasons": {
+            "stop": 0.5,
+            "alvo": 0.457,
+            "fim do dia": 0.043
+          }
+        },
+        "BBAS3": {
+          "trades": 616,
+          "win_rate": 0.46266233766233766,
+          "avg_pct": -0.09396923411152108,
+          "median_pct": -0.41816475569325307,
+          "total_brl": -2894.252410634849,
+          "profit_factor": 0.6224086289331485,
+          "max_dd_brl": -2906.7144306119353,
+          "sharpe": -2.744314819060284,
+          "psr": 2.962326511508941e-08,
+          "t_days": -6.547788349374405,
+          "target_share": 0.4448051948051948,
+          "avg_risk_pct": 0.381537195684244,
+          "avg_reward_pct": 0.3815371956842439,
+          "reasons": {
+            "stop": 0.5,
+            "alvo": 0.445,
+            "fim do dia": 0.055
+          }
+        },
+        "PETR4": {
+          "trades": 914,
+          "win_rate": 0.43435448577680524,
+          "avg_pct": -0.12201980060048023,
+          "median_pct": -0.4157146379044606,
+          "total_brl": -5576.304887441947,
+          "profit_factor": 0.5410868763945941,
+          "max_dd_brl": -5594.458447180085,
+          "sharpe": -4.2998524670322436,
+          "psr": 2.210888017833618e-22,
+          "t_days": -7.925577821172193,
+          "target_share": 0.4223194748358862,
+          "avg_risk_pct": 0.3788908700789969,
+          "avg_reward_pct": 0.3788908700789969,
+          "reasons": {
+            "stop": 0.539,
+            "alvo": 0.422,
+            "fim do dia": 0.035,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        },
+        "VALE3": {
+          "trades": 600,
+          "win_rate": 0.45166666666666666,
+          "avg_pct": -0.08272071584513876,
+          "median_pct": -0.3780347872264169,
+          "total_brl": -2481.621475354163,
+          "profit_factor": 0.6025440762418458,
+          "max_dd_brl": -2481.621475354166,
+          "sharpe": -3.1455965093576173,
+          "psr": 4.4189248607786035e-11,
+          "t_days": -5.517574517061303,
+          "target_share": 0.43666666666666665,
+          "avg_risk_pct": 0.3250867463757817,
+          "avg_reward_pct": 0.3250867463757818,
+          "reasons": {
+            "stop": 0.52,
+            "alvo": 0.437,
+            "fim do dia": 0.04,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        },
+        "ITUB4": {
+          "trades": 605,
+          "win_rate": 0.45950413223140496,
+          "avg_pct": -0.08987533596897118,
+          "median_pct": -0.23472487022181548,
+          "total_brl": -2718.728913061378,
+          "profit_factor": 0.6210635393582844,
+          "max_dd_brl": -2799.4202373168896,
+          "sharpe": -2.9581015193239,
+          "psr": 4.130136219765294e-10,
+          "t_days": -5.727453064052894,
+          "target_share": 0.4462809917355372,
+          "avg_risk_pct": 0.3708609046878449,
+          "avg_reward_pct": 0.3708609046878448,
+          "reasons": {
+            "stop": 0.488,
+            "alvo": 0.446,
+            "fim do dia": 0.066
+          }
+        },
+        "BBDC4": {
+          "trades": 644,
+          "win_rate": 0.4518633540372671,
+          "avg_pct": -0.12343769338930877,
+          "median_pct": -0.4913318936334956,
+          "total_brl": -3974.693727135743,
+          "profit_factor": 0.5772114775525722,
+          "max_dd_brl": -3991.5024809583733,
+          "sharpe": -3.471582292645562,
+          "psr": 8.732574665552662e-13,
+          "t_days": -7.413928580971252,
+          "target_share": 0.4394409937888199,
+          "avg_risk_pct": 0.42528916827211233,
+          "avg_reward_pct": 0.42528916827211233,
+          "reasons": {
+            "stop": 0.519,
+            "alvo": 0.439,
+            "fim do dia": 0.039,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        },
+        "B3SA3": {
+          "trades": 1193,
+          "win_rate": 0.4392288348700754,
+          "avg_pct": -0.1431386287618572,
+          "median_pct": -0.5150086004691066,
+          "total_brl": -8538.219205644782,
+          "profit_factor": 0.5386483918893964,
+          "max_dd_brl": -8548.057518249138,
+          "sharpe": -5.179528390535995,
+          "psr": 3.125109336471965e-27,
+          "t_days": -10.436780699104606,
+          "target_share": 0.4291701592623638,
+          "avg_risk_pct": 0.4284079954825141,
+          "avg_reward_pct": 0.4284079954825141,
+          "reasons": {
+            "stop": 0.548,
+            "alvo": 0.429,
+            "fim do dia": 0.019,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ABEV3": {
+          "trades": 526,
+          "win_rate": 0.4524714828897338,
+          "avg_pct": -0.1204585505843355,
+          "median_pct": -0.4975333722021172,
+          "total_brl": -3168.059880368023,
+          "profit_factor": 0.5766131070598002,
+          "max_dd_brl": -3227.7538310252526,
+          "sharpe": -2.9554263939125613,
+          "psr": 4.0639029418061856e-10,
+          "t_days": -6.099448327026499,
+          "target_share": 0.44866920152091255,
+          "avg_risk_pct": 0.41105018031654245,
+          "avg_reward_pct": 0.41105018031654245,
+          "reasons": {
+            "stop": 0.51,
+            "alvo": 0.449,
+            "fim do dia": 0.04,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ITSA4": {
+          "trades": 353,
+          "win_rate": 0.43626062322946174,
+          "avg_pct": -0.16813247080574292,
+          "median_pct": -0.554013211382103,
+          "total_brl": -2967.538109721362,
+          "profit_factor": 0.5420906074936918,
+          "max_dd_brl": -3087.0237085580347,
+          "sharpe": -2.758687426064686,
+          "psr": 1.3938265450212574e-08,
+          "t_days": -6.700174536813969,
+          "target_share": 0.42776203966005666,
+          "avg_risk_pct": 0.5028687179710559,
+          "avg_reward_pct": 0.5028687179710559,
+          "reasons": {
+            "stop": 0.496,
+            "alvo": 0.428,
+            "fim do dia": 0.068,
+            "stop (abriu além)": 0.006,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        },
+        "WEGE3": {
+          "trades": 965,
+          "win_rate": 0.4694300518134715,
+          "avg_pct": -0.07630235749480031,
+          "median_pct": -0.38838698630135904,
+          "total_brl": -3681.5887491241156,
+          "profit_factor": 0.6466607702463822,
+          "max_dd_brl": -3760.9432888297974,
+          "sharpe": -3.167150990154405,
+          "psr": 3.0874852695201906e-11,
+          "t_days": -6.693793995303588,
+          "target_share": 0.46632124352331605,
+          "avg_risk_pct": 0.3410344384477021,
+          "avg_reward_pct": 0.34103443844770204,
+          "reasons": {
+            "stop": 0.508,
+            "alvo": 0.466,
+            "fim do dia": 0.02,
+            "stop (abriu além)": 0.004,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "PETR3": {
+          "trades": 944,
+          "win_rate": 0.4491525423728814,
+          "avg_pct": -0.10605622937877594,
+          "median_pct": -0.4168835541388336,
+          "total_brl": -5005.854026678224,
+          "profit_factor": 0.5778234854154226,
+          "max_dd_brl": -5089.858562042684,
+          "sharpe": -3.90004137254764,
+          "psr": 3.1389556805165087e-17,
+          "t_days": -6.949825354419443,
+          "target_share": 0.4406779661016949,
+          "avg_risk_pct": 0.36994441480596313,
+          "avg_reward_pct": 0.36994441480596313,
+          "reasons": {
+            "stop": 0.52,
+            "alvo": 0.441,
+            "fim do dia": 0.033,
+            "stop (abriu além)": 0.003,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        }
+      }
+    },
+    {
+      "side": "venda",
+      "mode": "limitada",
+      "source": "fundo marcado",
+      "target": "1:1",
+      "summary": {
+        "trades": 7366,
+        "win_rate": 0.4531631821884333,
+        "avg_pct": -0.11127471081433318,
+        "median_pct": -0.38916487777865705,
+        "total_brl": -40982.47599291891,
+        "profit_factor": 0.5806435208803363,
+        "max_dd_brl": -41006.912251064095,
+        "sharpe": -8.779343270498789,
+        "psr": 9.641882534155368e-96,
+        "t_days": -14.064638663449767,
+        "target_share": 0.4413521585663861,
+        "avg_risk_pct": 0.3893794039599893,
+        "avg_reward_pct": 0.3893794039599893,
+        "reasons": {
+          "stop": 0.521,
+          "alvo": 0.441,
+          "fim do dia": 0.035,
+          "stop (alvo no mesmo candle)": 0.002,
+          "stop (abriu além)": 0.001
+        }
+      },
+      "random": {
+        "trades": 7366,
+        "win_rate": 0.4824871029052403,
+        "avg_pct": -0.07913149366469012,
+        "median_pct": -0.10603859384907922,
+        "total_brl": -29144.12911670537,
+        "profit_factor": 0.6834978372282893,
+        "max_dd_brl": -29227.440531980796,
+        "sharpe": -6.179833011637334,
+        "psr": 5.618204545851897e-35,
+        "t_days": -12.549825071969286,
+        "target_share": 0.447189790931306,
+        "avg_risk_pct": 0.41814356748026504,
+        "avg_reward_pct": 0.4181435674802651,
+        "reasons": {
+          "stop": 0.452,
+          "alvo": 0.447,
+          "fim do dia": 0.1,
+          "stop (abriu além)": 0.001,
+          "stop (alvo no mesmo candle)": 0.0
+        }
+      },
+      "by": {
+        "manhã": {
+          "trades": 3544,
+          "win_rate": 0.4441309255079007,
+          "avg_pct": -0.12188268072622034,
+          "median_pct": -0.39927026430817314,
+          "total_brl": -21597.611024686244,
+          "profit_factor": 0.5580675249842921,
+          "max_dd_brl": -21686.461549065996,
+          "sharpe": -7.056196192340161,
+          "psr": 1.4593264730909175e-62,
+          "t_days": -10.90379232571508,
+          "target_share": 0.44215575620767494,
+          "avg_risk_pct": 0.3892603489377028,
+          "avg_reward_pct": 0.3892603489377028,
+          "reasons": {
+            "stop": 0.548,
+            "alvo": 0.442,
+            "fim do dia": 0.004,
+            "stop (alvo no mesmo candle)": 0.004,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "tarde": {
+          "trades": 3822,
+          "win_rate": 0.46153846153846156,
+          "avg_pct": -0.10143833055066802,
+          "median_pct": -0.37880699743583174,
+          "total_brl": -19384.864968232658,
+          "profit_factor": 0.6032262717946738,
+          "max_dd_brl": -19374.419242408498,
+          "sharpe": -5.8859955130224,
+          "psr": 2.229298257580187e-45,
+          "t_days": -8.657920398787047,
+          "target_share": 0.44060701203558345,
+          "avg_risk_pct": 0.3894897993024758,
+          "avg_reward_pct": 0.3894897993024758,
+          "reasons": {
+            "stop": 0.496,
+            "alvo": 0.441,
+            "fim do dia": 0.063,
+            "stop (alvo no mesmo candle)": 0.0,
+            "stop (abriu além)": 0.0
+          }
+        },
+        "1º reteste do nível": {
+          "trades": 5848,
+          "win_rate": 0.4509233926128591,
+          "avg_pct": -0.11332073807852508,
+          "median_pct": -0.39084084773965827,
+          "total_brl": -33134.98381416073,
+          "profit_factor": 0.5756829703458343,
+          "max_dd_brl": -33143.05035695358,
+          "sharpe": -8.07196893184454,
+          "psr": 1.9908651088821156e-81,
+          "t_days": -12.690683747544938,
+          "target_share": 0.44032147742818056,
+          "avg_risk_pct": 0.38903825375771456,
+          "avg_reward_pct": 0.38903825375771456,
+          "reasons": {
+            "stop": 0.526,
+            "alvo": 0.44,
+            "fim do dia": 0.03,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "nível já testado antes": {
+          "trades": 1518,
+          "win_rate": 0.46179183135704877,
+          "avg_pct": -0.10339251882421836,
+          "median_pct": -0.3835959116388643,
+          "total_brl": -7847.4921787581725,
+          "profit_factor": 0.6003701641906964,
+          "max_dd_brl": -7927.599332263606,
+          "sharpe": -4.529520810572723,
+          "psr": 1.404493532772489e-22,
+          "t_days": -7.600978471352922,
+          "target_share": 0.4453227931488801,
+          "avg_risk_pct": 0.3906936637642732,
+          "avg_reward_pct": 0.3906936637642732,
+          "reasons": {
+            "stop": 0.499,
+            "alvo": 0.445,
+            "fim do dia": 0.052,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2022": {
+          "trades": 2242,
+          "win_rate": 0.4509366636931311,
+          "avg_pct": -0.11856589310136081,
+          "median_pct": -0.3948768747819947,
+          "total_brl": -13291.236616662547,
+          "profit_factor": 0.5741678482947778,
+          "max_dd_brl": -13282.93344410311,
+          "sharpe": -4.414395170172232,
+          "psr": 1.6975846090467392e-47,
+          "t_days": -8.046910121949754,
+          "target_share": 0.4487065120428189,
+          "avg_risk_pct": 0.39760705400584967,
+          "avg_reward_pct": 0.39760705400584967,
+          "reasons": {
+            "stop": 0.535,
+            "alvo": 0.449,
+            "fim do dia": 0.011,
+            "stop (alvo no mesmo candle)": 0.005,
+            "stop (abriu além)": 0.0
+          }
+        },
+        "ano 2023": {
+          "trades": 2193,
+          "win_rate": 0.45006839945280436,
+          "avg_pct": -0.11818771924437126,
+          "median_pct": -0.40293082624209564,
+          "total_brl": -12959.283415145306,
+          "profit_factor": 0.568903048900521,
+          "max_dd_brl": -13039.80552582125,
+          "sharpe": -4.123373005920554,
+          "psr": 1.3929602637082738e-33,
+          "t_days": -7.351129554153235,
+          "target_share": 0.44049247606019154,
+          "avg_risk_pct": 0.39459631928404953,
+          "avg_reward_pct": 0.39459631928404953,
+          "reasons": {
+            "stop": 0.528,
+            "alvo": 0.44,
+            "fim do dia": 0.028,
+            "stop (abriu além)": 0.002,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        },
+        "ano 2024": {
+          "trades": 1345,
+          "win_rate": 0.4513011152416357,
+          "avg_pct": -0.10328249204307689,
+          "median_pct": -0.383435546874996,
+          "total_brl": -6945.747589896921,
+          "profit_factor": 0.5870802912648804,
+          "max_dd_brl": -6981.711562637113,
+          "sharpe": -3.8952545405188905,
+          "psr": 1.8285311855620294e-27,
+          "t_days": -6.357770034132726,
+          "target_share": 0.4267657992565056,
+          "avg_risk_pct": 0.3824742596120046,
+          "avg_reward_pct": 0.3824742596120046,
+          "reasons": {
+            "stop": 0.499,
+            "alvo": 0.427,
+            "fim do dia": 0.073,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2025": {
+          "trades": 1542,
+          "win_rate": 0.46108949416342415,
+          "avg_pct": -0.09927103908528265,
+          "median_pct": -0.3855131980146484,
+          "total_brl": -7653.797113475293,
+          "profit_factor": 0.600504532002623,
+          "max_dd_brl": -7663.161597218498,
+          "sharpe": -3.6034112487212733,
+          "psr": 2.5754384106048114e-25,
+          "t_days": -6.591607771580136,
+          "target_share": 0.44293125810635536,
+          "avg_risk_pct": 0.37660761838478546,
+          "avg_reward_pct": 0.37660761838478546,
+          "reasons": {
+            "stop": 0.511,
+            "alvo": 0.443,
+            "fim do dia": 0.045,
+            "stop (alvo no mesmo candle)": 0.001,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ano 2026": {
+          "trades": 44,
+          "win_rate": 0.5,
+          "avg_pct": -0.06018693533583437,
+          "median_pct": 0.11346273415704075,
+          "total_brl": -132.41125773883567,
+          "profit_factor": 0.7205195934589499,
+          "max_dd_brl": -179.25462448281624,
+          "sharpe": -0.7074423053364476,
+          "psr": 0.03513282277925448,
+          "t_days": -0.8728850386630476,
+          "target_share": 0.5,
+          "avg_risk_pct": 0.36879817206274035,
+          "avg_reward_pct": 0.36879817206274035,
+          "reasons": {
+            "alvo": 0.5,
+            "stop": 0.432,
+            "fim do dia": 0.068
+          }
+        },
+        "BBAS3": {
+          "trades": 638,
+          "win_rate": 0.4780564263322884,
+          "avg_pct": -0.0845387214464278,
+          "median_pct": -0.3518004679891713,
+          "total_brl": -2696.785214141047,
+          "profit_factor": 0.6547840016273665,
+          "max_dd_brl": -2781.973809270248,
+          "sharpe": -2.675045949880855,
+          "psr": 4.6204204741102405e-08,
+          "t_days": -6.498846736353022,
+          "target_share": 0.46238244514106586,
+          "avg_risk_pct": 0.38256089229358503,
+          "avg_reward_pct": 0.38256089229358503,
+          "reasons": {
+            "stop": 0.495,
+            "alvo": 0.462,
+            "fim do dia": 0.041,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "PETR4": {
+          "trades": 871,
+          "win_rate": 0.4293915040183697,
+          "avg_pct": -0.12619078013439783,
+          "median_pct": -0.41745611073599925,
+          "total_brl": -5495.608474853025,
+          "profit_factor": 0.5302038021312185,
+          "max_dd_brl": -5521.134317729471,
+          "sharpe": -4.569795950690441,
+          "psr": 2.3943348006434836e-22,
+          "t_days": -9.092732300540112,
+          "target_share": 0.4213547646383467,
+          "avg_risk_pct": 0.3783245682255951,
+          "avg_reward_pct": 0.3783245682255951,
+          "reasons": {
+            "stop": 0.549,
+            "alvo": 0.421,
+            "fim do dia": 0.028,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "VALE3": {
+          "trades": 578,
+          "win_rate": 0.49480968858131485,
+          "avg_pct": -0.05629679534815843,
+          "median_pct": -0.10614812116690667,
+          "total_brl": -1626.9773855617786,
+          "profit_factor": 0.7067132053552826,
+          "max_dd_brl": -1716.8406437001186,
+          "sharpe": -2.093268560941505,
+          "psr": 1.0970823371616674e-05,
+          "t_days": -3.9611189913872384,
+          "target_share": 0.4688581314878893,
+          "avg_risk_pct": 0.3250207996774294,
+          "avg_reward_pct": 0.3250207996774294,
+          "reasons": {
+            "stop": 0.483,
+            "alvo": 0.469,
+            "fim do dia": 0.047,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "ITUB4": {
+          "trades": 592,
+          "win_rate": 0.4375,
+          "avg_pct": -0.10903069683116003,
+          "median_pct": -0.4092841972133444,
+          "total_brl": -3227.308626202337,
+          "profit_factor": 0.5595837351523704,
+          "max_dd_brl": -3284.891346757176,
+          "sharpe": -3.3368822761363846,
+          "psr": 1.104516104294368e-12,
+          "t_days": -6.71194666171196,
+          "target_share": 0.4206081081081081,
+          "avg_risk_pct": 0.3714157579899525,
+          "avg_reward_pct": 0.3714157579899525,
+          "reasons": {
+            "stop": 0.51,
+            "alvo": 0.421,
+            "fim do dia": 0.068,
+            "stop (alvo no mesmo candle)": 0.002
+          }
+        },
+        "BBDC4": {
+          "trades": 663,
+          "win_rate": 0.46304675716440424,
+          "avg_pct": -0.11770137065432637,
+          "median_pct": -0.4885796460177009,
+          "total_brl": -3901.800437190919,
+          "profit_factor": 0.5966014096537967,
+          "max_dd_brl": -4015.255465094837,
+          "sharpe": -3.276759385870019,
+          "psr": 2.0516373506937776e-12,
+          "t_days": -6.824189436094079,
+          "target_share": 0.4494720965309201,
+          "avg_risk_pct": 0.42803019282267657,
+          "avg_reward_pct": 0.42803019282267657,
+          "reasons": {
+            "stop": 0.513,
+            "alvo": 0.449,
+            "fim do dia": 0.038
+          }
+        },
+        "B3SA3": {
+          "trades": 1192,
+          "win_rate": 0.46560402684563756,
+          "avg_pct": -0.11839543307731637,
+          "median_pct": -0.5060521948381539,
+          "total_brl": -7056.367811408056,
+          "profit_factor": 0.6011378156841864,
+          "max_dd_brl": -7066.204211016477,
+          "sharpe": -4.463247080491101,
+          "psr": 1.2631041558197912e-20,
+          "t_days": -8.090347890929474,
+          "target_share": 0.46140939597315433,
+          "avg_risk_pct": 0.4288662016932748,
+          "avg_reward_pct": 0.4288662016932748,
+          "reasons": {
+            "stop": 0.522,
+            "alvo": 0.461,
+            "fim do dia": 0.012,
+            "stop (alvo no mesmo candle)": 0.004,
+            "stop (abriu além)": 0.001
+          }
+        },
+        "ABEV3": {
+          "trades": 560,
+          "win_rate": 0.4625,
+          "avg_pct": -0.11760409714315867,
+          "median_pct": -0.4984222278674286,
+          "total_brl": -3292.9147200084435,
+          "profit_factor": 0.5842597646969813,
+          "max_dd_brl": -3304.4447507527357,
+          "sharpe": -3.1300788489872033,
+          "psr": 5.5699729577090203e-11,
+          "t_days": -6.624198175570624,
+          "target_share": 0.44642857142857145,
+          "avg_risk_pct": 0.41305174031904074,
+          "avg_reward_pct": 0.41305174031904074,
+          "reasons": {
+            "stop": 0.511,
+            "alvo": 0.446,
+            "fim do dia": 0.039,
+            "stop (alvo no mesmo candle)": 0.002,
+            "stop (abriu além)": 0.002
+          }
+        },
+        "ITSA4": {
+          "trades": 358,
+          "win_rate": 0.40782122905027934,
+          "avg_pct": -0.20130213016055665,
+          "median_pct": -0.563450806641534,
+          "total_brl": -3603.3081298739635,
+          "profit_factor": 0.47552726228125475,
+          "max_dd_brl": -3666.668967163367,
+          "sharpe": -3.5132584879574833,
+          "psr": 1.41358937172161e-13,
+          "t_days": -7.928895321625035,
+          "target_share": 0.39664804469273746,
+          "avg_risk_pct": 0.5050421749591583,
+          "avg_reward_pct": 0.5050421749591583,
+          "reasons": {
+            "stop": 0.511,
+            "alvo": 0.397,
+            "fim do dia": 0.092
+          }
+        },
+        "WEGE3": {
+          "trades": 975,
+          "win_rate": 0.4605128205128205,
+          "avg_pct": -0.08504099893686888,
+          "median_pct": -0.38906669207315664,
+          "total_brl": -4145.748698172358,
+          "profit_factor": 0.6157672975938501,
+          "max_dd_brl": -4287.748701568244,
+          "sharpe": -3.8712542825592418,
+          "psr": 2.103194294647718e-15,
+          "t_days": -7.473771551421781,
+          "target_share": 0.4502564102564103,
+          "avg_risk_pct": 0.33988130627434077,
+          "avg_reward_pct": 0.33988130627434077,
+          "reasons": {
+            "stop": 0.527,
+            "alvo": 0.45,
+            "fim do dia": 0.019,
+            "stop (alvo no mesmo candle)": 0.003
+          }
+        },
+        "PETR3": {
+          "trades": 939,
+          "win_rate": 0.42385516506922255,
+          "avg_pct": -0.12642505847725188,
+          "median_pct": -0.4230572309801336,
+          "total_brl": -5935.656495506976,
+          "profit_factor": 0.5212360442493504,
+          "max_dd_brl": -5996.460030720039,
+          "sharpe": -5.129266976343023,
+          "psr": 6.888062728040404e-28,
+          "t_days": -9.795144095839884,
+          "target_share": 0.41533546325878595,
+          "avg_risk_pct": 0.37097243165764976,
+          "avg_reward_pct": 0.37097243165764976,
+          "reasons": {
+            "stop": 0.55,
+            "alvo": 0.415,
+            "fim do dia": 0.029,
+            "stop (abriu além)": 0.005,
+            "stop (alvo no mesmo candle)": 0.001
+          }
+        }
+      }
+    }
+  ]
+}

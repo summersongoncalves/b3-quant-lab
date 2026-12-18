@@ -113,6 +113,31 @@ def cmd_study_s1(args):
     print(f"relatório: {r['report_dir']}")
 
 
+def cmd_study_volume(args):
+    from quantlab.research import volume_study
+    r = volume_study.run()
+    for s in r["symbols"]:
+        print(f"{s['symbol'][:3]}: {s['days']} dias · {s['events_per_day']:.1f} candles de volume anormal/dia · custo {s['cost_points']:.2f} pts")
+        for name in ("todos os candles de volume anormal", "candles normais (comparação)"):
+            row = s["table"][name]
+            print(f"  {name:<36} n={row['h6']['n']:<7} 15min {row['h3']['mean']:+.1f}  30min {row['h6']['mean']:+.1f}  "
+                  f"60min {row['h12']['mean']:+.1f}  (t 30min {row['h6']['t_days']:+.1f})")
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s2(args):
+    from quantlab.research import level_study
+    r = level_study.run(level_study.TARGET_VARIANTS, "suporte_resistencia_alvos") if args.alvos else level_study.run()
+    for v in r["variants"]:
+        for label, s in (("", v["summary"]), ("  aleatório", v["random"])):
+            if not s.get("trades"):
+                continue
+            name = label or f"{v['side']} · {v['source']} · alvo {v.get('target', 'topo')}"
+            print(f"{name:<40} {s['trades']:>6} ops  acerto {s['win_rate']:.0%}  média {s['avg_pct']:+.3f}%  "
+                  f"total R$ {s['total_brl']:,.0f}  t {s['t_days']:+.1f}".replace(",", "."))
+    print(f"relatório: {r['report_dir']}")
+
+
 def cmd_info(args):
     full = store.load(args.symbol, args.timeframe, include_holdout=True)
     research = store.load(args.symbol, args.timeframe)
@@ -190,6 +215,13 @@ def main():
 
     s = sub.add_parser("study-s1", help="user setup S1: EMA 9/21 + pullback to VWAP on WIN and WDO, 1 and 5 min")
     s.set_defaults(fn=cmd_study_s1)
+
+    s = sub.add_parser("study-volume", help="event study: price after abnormal-volume candles on WIN and WDO (5 min)")
+    s.set_defaults(fn=cmd_study_volume)
+
+    s = sub.add_parser("study-s2", help="user setup S2: buy the retest of a bottom, sell at the top (10 stocks, 5 min)")
+    s.add_argument("--alvos", action="store_true", help="second round: target at the nearest resistance and 1:1")
+    s.set_defaults(fn=cmd_study_s2)
 
     s = sub.add_parser("study-ghost", help="event study: price after a level defense breaks or holds (stocks)")
     s.add_argument("symbol")

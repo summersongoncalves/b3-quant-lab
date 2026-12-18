@@ -55,3 +55,32 @@ Ideias trazidas pelo usuário, anotadas antes de virar hipótese. Quando as dúv
 ### Relação com o que já foi testado
 - **015** (recuo à VWAP a favor da tendência da semana, no WDO) é parecida, mas lá a tendência vinha dos 5 pregões anteriores, e não da manhã. Foi **rejeitada**.
 - **001** e **007** usam a direção da manhã para decidir o lado.
+
+## S2: compra no reteste do fundo, venda na resistência (ações, 5 min)
+
+**Origem:** operação real do usuário em BBAS3 em 2026-12-17: comprou 300 ações a ~15,30 no reteste do fundo das 11:20 e vendeu a ~15,43–15,47 perto da resistência (+R$40).
+
+### Regra testada (fixada antes de rodar, ver `src/quantlab/research/level_study.py`)
+1. **Fundo marcado:** candle com mínima menor que a dos 2 candles antes e dos 2 depois (só existe depois que esses 2 fecham).
+2. **Arma:** o preço precisa subir pelo menos 2× o stop acima do fundo.
+3. **Entrada:** ordem limitada 1 centavo acima do fundo, executada quando o preço chega no fundo.
+4. **Stop:** 0,3% abaixo do fundo, com 1 centavo de deslizamento.
+5. **Alvo:** o topo entre o fundo e a volta, menos 1 centavo.
+6. **Horário:** entradas das 10:30 até 1 h antes do fechamento; zera no último candle.
+7. **Variantes registradas:** venda na resistência (espelho), "confirmação" (candle verde no nível e entrada no candle seguinte) e mínima/máxima do dia anterior como nível.
+8. **Base:** 10 ações líquidas, mai/2022 → jan/2026; holdout trancado.
+
+### Resultado: testado em 2026-12-17, negativo
+- **Compra no fundo:** 6.631 operações, acerto 31%, **−0,14% por operação** líquido, t −12,7. Negativo em todos os anos, todas as ações, manhã e tarde.
+- **Comparação com entrada aleatória** (mesmo stop e alvo): acerto 36%, −0,09%. O nível não ajudou; ficou até pior. Parte disso é que a ordem limitada só executa quando o preço está caindo contra a operação.
+- **Venda na resistência, confirmação e dia anterior:** todas negativas.
+- **No dia 17/12 a regra fez diferente do usuário:** comprou no mesmo ponto (15,30), mas o alvo dela era o topo do dia (15,56), não a resistência mais próxima. O preço foi até 15,49, voltou e bateu o stop (15,24) às 16:00. O que fez a operação do usuário dar certo foi realizar o lucro antes; a regra testada não fazia isso.
+- **Ainda não testado:** alvo na resistência mais próxima ou alvo = stop. Só seria um teste novo, a registrar antes de rodar.
+
+### Segunda rodada: alvo mais perto (registrada e testada em 2026-12-17, negativa)
+Mesma entrada e stop; só o alvo muda.
+- **Alvo na resistência mais próxima** (último topo marcado depois do fundo, acima da entrada): 6.703 compras, acerto 33%, **−0,13% por operação**, t −13,2. Contra entrada aleatória: 38%, −0,09%. Na maioria das vezes o topo marcado mais próximo é o próprio topo do recuo, então o alvo médio só caiu de 0,82% para 0,72%.
+- **Alvo = stop (1:1)**: 7.360 compras, acerto 45%, **−0,11%**, t −14,7. Contra entrada aleatória: 48%, −0,08%. Para empatar precisaria de ~55%.
+- Venda na resistência (espelho): igual, negativa.
+- **Conclusão:** em todos os alvos, comprar no fundo acerta 3 a 5 pontos percentuais **menos** que entrar em hora sorteada. O toque no suporte indica levemente que o preço vai continuar caindo, não que vai voltar. Mesmo invertendo (vender no toque), o efeito bruto (~0,04%) é menor que o custo (~0,08%).
+- Relatório: `reports/estudos/20261217-205707_suporte_resistencia_alvos/` (`quantlab study-s2 --alvos`).
