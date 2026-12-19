@@ -104,3 +104,20 @@
 {"ts": "2026-11-09T19:13:00", "strategy": "skill_orb", "dataset": "WDO_N_M5", "phase": "search", "params": {"range_bars": 3, "target_r": 1.0, "no_entry_last_min": 30}, "sharpe_daily": -0.05065348353562522, "days": 709}
 {"ts": "2026-11-09T19:13:00", "strategy": "skill_orb", "dataset": "WDO_N_M5", "phase": "search", "params": {"range_bars": 3, "target_r": 2.0, "no_entry_last_min": 30}, "sharpe_daily": -0.07545117785811721, "days": 709}
 {"ts": "2026-11-09T19:13:07", "strategy": "skill_orb", "dataset": "WDO_N_M5", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.055904525981230746, "days": 629}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 5}, "sharpe_daily": -0.05849390823904939, "days": 998}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 7}, "sharpe_daily": -0.05076821909608732, "days": 998}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.0, "n_dias": 5}, "sharpe_daily": -0.0797599359521492, "days": 998}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.0, "n_dias": 7}, "sharpe_daily": -0.06668553307096813, "days": 998}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.5, "n_dias": 5}, "sharpe_daily": -0.08416783015994404, "days": 998}
+{"ts": "2026-12-18T23:36:13", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.5, "n_dias": 7}, "sharpe_daily": -0.06685428995473229, "days": 998}
+{"ts": "2026-12-18T23:36:26", "strategy": "recuo_tendencia_50d", "dataset": "BBAS3_D1", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.07829812799708817, "days": 494}
+{"ts": "2026-12-18T23:44:47", "strategy": "rompimento_fechamento_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 5}, "sharpe_daily": -0.04527738734962333, "days": 998}
+{"ts": "2026-12-18T23:44:47", "strategy": "rompimento_fechamento_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 7}, "sharpe_daily": -0.040120577438857795, "days": 998}
+{"ts": "2026-12-18T23:44:47", "strategy": "rompimento_fechamento_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.0, "n_dias": 5}, "sharpe_daily": -0.05023334029272282, "days": 998}
+{"ts": "2026-12-18T23:44:47", "strategy": "rompimento_fechamento_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 2.0, "n_dias": 7}, "sharpe_daily": -0.04397871859107104, "days": 998}
+{"ts": "2026-12-18T23:44:51", "strategy": "rompimento_fechamento_10d", "dataset": "BBAS3_D1", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.05893934477504842, "days": 494}
+{"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.0, "n_dias": 5}, "sharpe_daily": -0.009896502264715144, "days": 998}
+{"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.0, "n_dias": 7}, "sharpe_daily": -0.014131173995926146, "days": 998}
+{"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 5}, "sharpe_daily": -0.032137364593370764, "days": 998}
+{"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 7}, "sharpe_daily": -0.024443429998533, "days": 998}
+{"ts": "2026-12-18T23:52:39", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.05478548393329933, "days": 494}

@@ -12,10 +12,10 @@ Argumentos esperados: `SÍMBOLO TIMEFRAME [N=3] [daytrade|swing] [direcional|mom
 ## Antes de começar
 1. Confirme que o dataset existe: `uv run quantlab info <SÍMBOLO> <TF>`. Se não existir, pare e diga ao usuário qual `quantlab fetch` rodar (exige o MT5 aberto e logado).
 2. Rode `uv run pytest -q`. Se falhar, pare: não se pesquisa com o motor quebrado.
-3. O estrategista atual é só de day trade. Se o modo for `swing`, pare e diga ao usuário que ainda não existe estrategista de swing.
+3. Escolha o estrategista pelo modo: `daytrade` usa o agente `estrategista`; `swing` usa o agente `estrategista-swing` (timeframe normalmente D1). Se o tipo `estrategista-swing` não estiver disponível na sessão, use `general-purpose` com a instrução de ler e seguir à risca `.claude/agents/estrategista-swing.md`. No swing, o baseline do validador é `ma_cross`.
 
 ## Cada iteração (em sequência, nunca em paralelo: cada uma aprende com a anterior)
-1. **estrategista** (Agent, subagent_type `estrategista`): passe dataset, timeframe, modo, **estilo**, o número da iteração e um resumo de uma linha de cada iteração anterior do ciclo. Recebe o caminho da hipótese. Não sugira recusa na chamada: o trabalho dele é propor. Se ele recusar mesmo assim, só vale por bloqueio objetivo (ver "Quando não propor" no prompt dele); nesse caso encerre o ciclo e registre a justificativa no resumo.
+1. **estrategista** (Agent, subagent_type `estrategista` ou `estrategista-swing`, conforme o modo): passe dataset, timeframe, modo, **estilo**, o número da iteração e um resumo de uma linha de cada iteração anterior do ciclo. Recebe o caminho da hipótese. Não sugira recusa na chamada: o trabalho dele é propor. Se ele recusar mesmo assim, só vale por bloqueio objetivo (ver "Quando não propor" no prompt dele); nesse caso encerre o ciclo e registre a justificativa no resumo.
 2. **implementador** (Agent, subagent_type `implementador`): passe o caminho da hipótese, o símbolo e o timeframe. Se ele não conseguir eliminar o look-ahead, marque a hipótese como `Estado: abandonada (look-ahead)` e vá para a próxima iteração.
 3. **validador** (Agent, subagent_type `validador`): passe o nome do módulo, a hipótese e o símbolo. Recebe veredito e sugestões.
 4. Anote numa linha o resultado da iteração e siga.

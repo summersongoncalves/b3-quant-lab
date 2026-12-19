@@ -31,6 +31,7 @@ Laboratório acadêmico de pesquisa quantitativa em day trade e swing trade na B
 - **Contrato real (WINZ26, WDOF27…)**: lado correto, mas só desde perto do início do contrato atual. Contratos vencidos não ficam disponíveis. Histórico com lado precisa ser **gravado diariamente**.
 - **Ações (BBSE3, PETR4…)**: ticks com lado desde jan/2026 (checar a cada ativo).
 - Ações: negócios com flag de compra E venda juntas (1400) saem 100% dentro do spread, num preço que não estava no book (ordem oculta, direto ou RLP). Não são leilão. ~1–5% dos negócios em BBAS3/BBSE3, mas 28% em PSSA3 num trecho de 26/11. Ficam no arquivo `_p` como "inside".
+- Barras de ações (D1 e M5) vêm **ajustadas por desdobramento e proventos** (BBAS3: sem salto no desdobramento de abr/2024, preço de 2021 bem abaixo do negociado na época; D1 bate 100% com o M5 agregado). Retorno já inclui dividendos; níveis antigos não são preços reais. D1 da Clear só tem ~5 anos (BBAS3 desde 20/12/2021).
 - Um mesmo milissegundo pode conter compra e venda (~25% dos grupos com rajada no WIN). Agrupar sempre por milissegundo **e** lado.
 - O pacote `MetaTrader5` lê `datetime` sem fuso como horário local e converte para UTC; os ticks vêm em horário do servidor. Passe `tzinfo=timezone.utc`.
 - `copy_rates_from_pos` falha pedindo exatamente `maxbars` barras; use `maxbars - 1`.
