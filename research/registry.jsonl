@@ -121,3 +121,8 @@
 {"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 5}, "sharpe_daily": -0.032137364593370764, "days": 998}
 {"ts": "2026-12-18T23:52:36", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "search", "params": {"m": 1.5, "n_dias": 7}, "sharpe_daily": -0.024443429998533, "days": 998}
 {"ts": "2026-12-18T23:52:39", "strategy": "falso_rompimento_diario_10d", "dataset": "BBAS3_D1", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.05478548393329933, "days": 494}
+{"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 0.75, "filtro_volume": false}, "sharpe_daily": -0.25730173806498924, "days": 929}
+{"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 0.75, "filtro_volume": true}, "sharpe_daily": -0.19133511821338753, "days": 929}
+{"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 1.0, "filtro_volume": false}, "sharpe_daily": -0.2333585719634269, "days": 929}
+{"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 1.0, "filtro_volume": true}, "sharpe_daily": -0.17188931017830578, "days": 929}
+{"ts": "2026-12-19T00:27:49", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.1946951480775743, "days": 849}

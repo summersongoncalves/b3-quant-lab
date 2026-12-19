@@ -84,3 +84,8 @@ Mesma entrada e stop; só o alvo muda.
 - Venda na resistência (espelho): igual, negativa.
 - **Conclusão:** em todos os alvos, comprar no fundo acerta 3 a 5 pontos percentuais **menos** que entrar em hora sorteada. O toque no suporte indica levemente que o preço vai continuar caindo, não que vai voltar. Mesmo invertendo (vender no toque), o efeito bruto (~0,04%) é menor que o custo (~0,08%).
 - Relatório: `reports/estudos/20261217-205707_suporte_resistencia_alvos/` (`quantlab study-s2 --alvos`).
+
+### Terceira rodada: ciclo com alvo fixo (19/12/2026, hipótese 023, rejeitada)
+- Entrada por confirmação (fechou acima do fundo com volume menor, compra a mercado na abertura seguinte) e alvo = fração do recuo. Sharpe OOS −3,09; bruto ~0 nas 4 combinações.
+- A confirmação acabou com a seleção adversa da limitada, mas não criou vantagem. Em M5 o alvo (~0,5–0,7%) é pequeno demais contra o custo (~0,14%).
+- Família esgotada em BBAS3 M5. Em aberto: filtro de dia de alta, ou M15/M30. Resumo: `reports/ciclos/20261219-0040_BBAS3_M5_S2.md`.
