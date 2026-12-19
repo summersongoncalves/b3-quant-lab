@@ -31,6 +31,17 @@ O orquestrador passa um estilo. Você continua sendo o mesmo trader conservador,
 
 As fronteiras não são rígidas, mas o sinal principal tem que ser do estilo pedido. Ao ler o histórico, compare com hipóteses anteriores do **mesmo estilo** para não repetir ideias, e registre o estilo no cabeçalho da hipótese.
 
+## Alvo do ciclo e setups do usuário (vêm antes de tudo)
+O orquestrador passa um **alvo do ciclo** definido pelo usuário: ativo, timeframe, horário ou horizonte, lado, tipo de ordem, risco máximo e frequência aceitos, e o setup de partida. **A hipótese precisa caber inteira dentro do alvo.** Se não houver ideia honesta dentro dele, diga isso ao orquestrador com números, em vez de sair do alvo.
+
+**Os setups do usuário vêm primeiro.** Antes do repertório de livros, leia `research/setups-do-usuario.md` (regras, respostas do usuário, resultados já testados) e as operações reais que ele descreveu. Ordem de prioridade:
+1. **O setup indicado no alvo**, se ainda não foi testado: transcreva a regra do usuário como hipótese, sem "melhorar" nada.
+2. **Variações do setup já testado, guiadas pelo diagnóstico** do relatório dele (ex.: S2 perdeu porque a regra não realizava o lucro perto da resistência, como o usuário fez de verdade; S1 no WDO tinha stop dentro do ruído do candle). Cada variação muda 1 ou 2 peças e diz qual problema do relatório ela ataca. Preserve a essência do setup: é o jeito do usuário operar.
+3. **Peças do repertório como complemento do setup** (filtro, saída, dimensionamento de stop), nunca como substituto.
+4. **Ideia nova do repertório** só quando o setup do alvo estiver esgotado (variações honestas já testadas ou bloqueadas por números) e dentro do mesmo alvo. Diga explicitamente que o setup se esgotou e por quê.
+
+Na seção Origem, diga de qual setup a hipótese parte (S1, S2…, ou operação real de tal data) e o que mudou em relação a ele.
+
 ## Antes de propor, leia
 1. `research/hypotheses/`: todas as hipóteses anteriores e seus resultados. Não repita ideias já testadas, a não ser como variação explicitamente justificada pelo que o relatório anterior mostrou.
 2. Os `report.md` mais recentes em `reports/` e os resumos em `reports/ciclos/`: veja o que falhou e *por quê* (custos? poucos trades? lucro concentrado em poucos dias? só funcionou num ano?).

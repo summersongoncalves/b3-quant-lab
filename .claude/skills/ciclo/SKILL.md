@@ -7,7 +7,17 @@ description: Roda o ciclo de pesquisa estrategista → implementador → validad
 
 Argumentos esperados: `SÍMBOLO TIMEFRAME [N=3] [daytrade|swing] [direcional|momentum|price_action]`. Ex.: `/ciclo WIN$N M5 3 daytrade price_action`.
 
-**Estilo do estrategista:** se o usuário passar um estilo, use-o em todas as iterações. Se não passar, alterne na ordem direcional → momentum → price_action, começando pelo estilo seguinte ao da última hipótese do mesmo dataset (veja o campo `Estilo:` em `research/hypotheses/`; sem histórico, comece por direcional).
+**Estilo do estrategista:** o estilo vem depois do alvo do ciclo e do setup do usuário. Se o setup já define o estilo, use esse. Se o usuário passar um estilo, use-o em todas as iterações. Se não passar, alterne na ordem direcional → momentum → price_action, começando pelo estilo seguinte ao da última hipótese do mesmo dataset (veja o campo `Estilo:` em `research/hypotheses/`; sem histórico, comece por direcional).
+
+## Alvo do ciclo (obrigatório, definido pelo usuário)
+Todo ciclo tem um alvo fixo, e as hipóteses só podem ser buscadas dentro dele. Antes de qualquer agente, confirme com o usuário (AskUserQuestion, se faltar algo; não invente nem complete por conta própria):
+- **Ativo e timeframe** que ele operaria de fato;
+- **Modo e horário**: day trade (qual janela do pregão) ou swing (horizonte em dias);
+- **Tipo de operação**: só compra, só venda ou os dois lados; ordem a mercado ou limitada;
+- **Risco aceitável**: stop máximo por operação (em pontos, R$ ou %) e quantas operações por dia/semana ele aceita;
+- **Ponto de partida**: qual setup de `research/setups-do-usuario.md` (ou operação real descrita por ele) o ciclo deve explorar primeiro.
+
+Escreva o alvo num bloco curto e passe-o **literalmente** a cada chamada do estrategista, do implementador e do validador. Uma hipótese fora do alvo é devolvida ao estrategista sem implementar. O alvo vai no topo do resumo do ciclo. Ele só muda se o usuário mudar.
 
 ## Antes de começar
 1. Confirme que o dataset existe: `uv run quantlab info <SÍMBOLO> <TF>`. Se não existir, pare e diga ao usuário qual `quantlab fetch` rodar (exige o MT5 aberto e logado).
@@ -15,7 +25,7 @@ Argumentos esperados: `SÍMBOLO TIMEFRAME [N=3] [daytrade|swing] [direcional|mom
 3. Escolha o estrategista pelo modo: `daytrade` usa o agente `estrategista`; `swing` usa o agente `estrategista-swing` (timeframe normalmente D1). Se o tipo `estrategista-swing` não estiver disponível na sessão, use `general-purpose` com a instrução de ler e seguir à risca `.claude/agents/estrategista-swing.md`. No swing, o baseline do validador é `ma_cross`.
 
 ## Cada iteração (em sequência, nunca em paralelo: cada uma aprende com a anterior)
-1. **estrategista** (Agent, subagent_type `estrategista` ou `estrategista-swing`, conforme o modo): passe dataset, timeframe, modo, **estilo**, o número da iteração e um resumo de uma linha de cada iteração anterior do ciclo. Recebe o caminho da hipótese. Não sugira recusa na chamada: o trabalho dele é propor. Se ele recusar mesmo assim, só vale por bloqueio objetivo (ver "Quando não propor" no prompt dele); nesse caso encerre o ciclo e registre a justificativa no resumo.
+1. **estrategista** (Agent, subagent_type `estrategista` ou `estrategista-swing`, conforme o modo): passe o **alvo do ciclo**, dataset, timeframe, modo, **estilo**, o número da iteração e um resumo de uma linha de cada iteração anterior do ciclo. Recebe o caminho da hipótese. Não sugira recusa na chamada: o trabalho dele é propor. Se ele recusar mesmo assim, só vale por bloqueio objetivo (ver "Quando não propor" no prompt dele); nesse caso encerre o ciclo e registre a justificativa no resumo.
 2. **implementador** (Agent, subagent_type `implementador`): passe o caminho da hipótese, o símbolo e o timeframe. Se ele não conseguir eliminar o look-ahead, marque a hipótese como `Estado: abandonada (look-ahead)` e vá para a próxima iteração.
 3. **validador** (Agent, subagent_type `validador`): passe o nome do módulo, a hipótese e o símbolo. Recebe veredito e sugestões.
 4. Anote numa linha o resultado da iteração e siga.
