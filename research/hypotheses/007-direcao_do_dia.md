@@ -2,7 +2,7 @@
 - Dataset: WIN$N M5
 - Modo: daytrade
 - Estilo: direcional
-- Estado: PROMISSORA
+- Estado: REJEITADA
 
 ## Padrão
 Quando o WIN já se afastou pelo menos 0,3 `adr` da abertura para um lado só até as 10:30, e continua desse lado, o pregão tende a fechar desse mesmo lado. O lado do dia é decidido pela excursão da manhã. A entrada é às 10:30, a favor desse lado, e a posição fica até o fechamento, a menos que o preço atravesse a abertura (ideia errada) ou complete um `adr` inteiro a partir dela (dia esgotado).
@@ -78,3 +78,34 @@ Total desta hipótese: ~4 tentativas escondidas mais 1 registrada. Somadas às ~
 - `params={}` e `grid={}`: 1 combinação.
 
 Relatório: reports/20261023-213418_direcao_do_dia_WIN_N_M5
+
+## Teste único nos dados reservados (critério escrito em 28/12/2026, antes de rodar)
+Pedido explícito do usuário. Regra, custos e motor idênticos aos da validação. Período: 05/02/2026 a 16/12/2026. O dia 17/12 fica fora porque os dados param às 12:30.
+
+Referência da pesquisa (fora da amostra): 338 operações, média de R$ 16,78 por operação, 1 contrato, líquido.
+
+- **Reprovada:** resultado líquido ≤ 0.
+- **Passa para simulação:** as três condições juntas: líquido > 0; média por operação de pelo menos metade da pesquisa (R$ 8,39); líquido > 0 sem as 5 melhores operações.
+- **Inconclusiva:** líquido > 0, mas falta alguma das outras duas.
+- **Só informativos, não mudam o veredito:** t do total diário, comparação com lado sorteado no mesmo horário, custo dobrado, mesma entrada sem stop e sem alvo, resultado por mês e por lado.
+- Passar aqui não aprova uso com dinheiro: leva a 2 a 3 meses de simulação. Não há segunda rodada nem ajuste nestes dados.
+
+### Resultado (28/12/2026): REPROVADA
+| | Pesquisa (fora da amostra) | Dados reservados |
+|---|---|---|
+| Operações | 338 | 119 |
+| Acerto | 56% | 45% |
+| Líquido por operação | +R$ 16,78 | −R$ 17,76 |
+| Total líquido, 1 contrato | +R$ 5.670 | −R$ 2.114 |
+
+- Período de 215 pregões. Custos de R$ 297,50; mesmo sem custo o total seria negativo (−R$ 1.816).
+- Saídas: 44 no stop (−R$ 12.068), 29 no alvo (+R$ 9.751), 46 no fechamento (+R$ 203).
+- Pior queda acumulada: −R$ 3.698. Compras −R$ 2.001 (52), vendas −R$ 113 (67). 5 de 11 meses positivos.
+- t do total diário −0,7: não prova que a regra perde sempre, mas não sobra evidência de que ganha.
+- Se a vantagem da pesquisa fosse real (média de todas as operações da pesquisa, R$ 12,16), um resultado tão ruim ou pior apareceria em cerca de 1% das vezes.
+- Lado sorteado no mesmo horário: média de −R$ 2.893; a regra ganhou de 62% dos sorteios, perto do acaso.
+- Sem stop e sem alvo o total seria +R$ 1.292. É só informativo e visto depois: não vira regra nova nestes dados.
+- Conferência: as 119 operações foram recalculadas por código independente do motor, com resultado idêntico.
+- O holdout de WIN M5 está gasto para a 007. A 001 e a 006 são do mesmo período e parentes desta, então não são mais um teste totalmente limpo.
+
+Relatório do teste único: reports/20261228-092349_holdout_direcao_do_dia_WIN_N_M5
