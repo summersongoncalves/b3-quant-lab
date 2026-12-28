@@ -138,6 +138,94 @@ def cmd_study_s2(args):
     print(f"relatório: {r['report_dir']}")
 
 
+def cmd_study_s3(args):
+    from quantlab.research import setup_s3
+    r = setup_s3.run()
+    for x in r["results"]:
+        print(f"{x['symbol'][:3]} {x['timeframe']} · {x['audit']['days_used']} dias · {x['audit']['big_per_day']:.1f} volumões/dia")
+        for name, v in x["rules"].items():
+            for label, s in ((name, v["all"]), ("  aleatório", v["random"])):
+                if s.get("n", 0) > 1:
+                    print(f"  {label:<38} {s['n']:>6} ops  acerto {s['hit']:.0%}  bruto {s['gross']:+.2f}  líquido {s['net']:+.2f}  t {s['t']:+.1f}  30min sem stop {s['m30']:+.2f} (t {s['t30']:+.1f})")
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s4(args):
+    from quantlab.research import setup_s4
+    if (args.stop is None) != (args.alvo is None):
+        raise SystemExit("use --stop e --alvo juntos")
+    r = setup_s4.run(None if args.sem_limite else setup_s4.UNTIL, args.direcao, args.stop, args.alvo)
+    for x in r["results"]:
+        f = x["funnel"]
+        print(f"{x['symbol'][:3]} {x['timeframe']} · {x['audit']['days_used']} dias · {f['volumoes']} volumões, {f['retests']} retestes, "
+              f"seguraram {f['hold_rate']:.0%} (candle comum {f['hold_ordinary']['mean']:.0%})")
+        for name, v in x["targets"].items():
+            s = v["all"]
+            print(f"  alvo {name}: {s['n']} ops  acerto {s['hit']:.0%}  bruto {s['gross']:+.1f}  líquido {s['net']:+.1f}  Sharpe {s['sharpe']:.2f}  t {s['t_total']:+.1f}"
+                  f"  | candle comum {v['ordinary']['net']['mean']:+.1f}  hora sorteada {v['random']['net']['mean']:+.1f}")
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s5(args):
+    from quantlab.research import setup_s5
+    r = setup_s5.run()
+    for x in r["results"]:
+        print(f"{x['symbol'][:3]} {x['timeframe']} · {x['audit']['days_used']} dias")
+        for name, v in x["targets"].items():
+            s = v["all"]
+            print(f"  alvo {name}: {s['n']} ops  acerto {s['hit']:.0%}  bruto {s['gross']:+.1f}  líquido {s['net']:+.1f}  Sharpe {s['sharpe']:.2f}  t {s['t_total']:+.1f}"
+                  f"  | hora sorteada {v['random']['net']['mean']:+.1f}")
+    print("veredito: " + ", ".join(f"{k} {v}" for k, v in r["verdict"].items()))
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s6(args):
+    from quantlab.research import setup_s6
+    r = setup_s6.run()
+    for x in r["results"]:
+        s = x["all"]
+        print(f"{x['symbol'][:3]} {x['timeframe']} · {x['audit']['days_used']} dias: {s['n']} ops  acerto {s['hit']:.0%}  líquido {s['net']:+.2f}  "
+              f"Sharpe {s['sharpe']:.2f}  t {s['t_total']:+.1f}  | hora sorteada {x['random']['net']['mean']:+.2f}")
+    print("veredito: " + ", ".join(f"{k} {v}" for k, v in r["verdict"].items()))
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s7(args):
+    from quantlab.research import setup_s7
+    r = setup_s7.run(setup_s7.LONGER if args.longer else setup_s7.DATASETS)
+    for x in r["results"]:
+        print(f"{x['symbol'][:3]} {x['timeframe']} · {x['days_used']} dias")
+        for k, s in x["rows"].items():
+            print(f"  {k:36} {s['n']:5} ops  acerto {s['hit']:.0%}  líquido {s['net']:+.2f}  t {s['t_total']:+.1f}")
+    print("veredito: " + ", ".join(f"{k} {v}" for k, v in r["verdict"].items()))
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s8(args):
+    from quantlab.research import setup_s8
+    r = setup_s8.run()
+    for x in r["results"]:
+        for target, v in x["targets"].items():
+            print(f"{x['symbol'][:3]} {x['timeframe']} · alvo {target}")
+            for k, s in v["rows"].items():
+                rand = f"  sorteio {v['random'][k]['net']['mean']:+.2f} (superado {v['random'][k]['net']['beaten']:.0%})" if k in v["random"] else ""
+                print(f"  {k:33} {s['n']:4} ops  acerto {s['hit']:.0%}  líquido {s['net']:+.2f}  t {s['t_total']:+.1f}{rand}")
+    print("\n".join(f"{k}: {v}" for k, v in r["verdict"].items()))
+    print(f"relatório: {r['report_dir']}")
+
+
+def cmd_study_s9(args):
+    from quantlab.research import setup_s9
+    r = setup_s9.run()
+    for x in r["results"]:
+        print(f"{x['symbol'][:3]} {x['timeframe']} ({x['days_used']} dias)")
+        for k, s in x["rows"].items():
+            rand = f"  sorteio {x['random'][k]['net']['mean']:+.2f} (superado {x['random'][k]['net']['beaten']:.0%})" if k in x["random"] else ""
+            print(f"  {k:34} {s['n']:4} ops  acerto {s['hit']:.0%}  bruto {s['gross']:+.2f}  líquido {s['net']:+.2f}  t {s['t_total']:+.1f}  R$ {s['brl']:+.0f}{rand}")
+    print("\n".join(f"{k}: {v}" for k, v in r["verdict"].items()))
+    print(f"relatório: {r['report_dir']}")
+
+
 def cmd_info(args):
     full = store.load(args.symbol, args.timeframe, include_holdout=True)
     research = store.load(args.symbol, args.timeframe)
@@ -222,6 +310,32 @@ def main():
     s = sub.add_parser("study-s2", help="user setup S2: buy the retest of a bottom, sell at the top (10 stocks, 5 min)")
     s.add_argument("--alvos", action="store_true", help="second round: target at the nearest resistance and 1:1")
     s.set_defaults(fn=cmd_study_s2)
+
+    s = sub.add_parser("study-s3", help="friend's setup S3: big-volume candle (exhaustion and absorption) on WIN and WDO")
+    s.set_defaults(fn=cmd_study_s3)
+
+    s = sub.add_parser("study-s4", help="setup S4: defense of the VWAP anchored at the big-volume candle, on WIN")
+    s.add_argument("--sem-limite", action="store_true", help="first round: allow entries after 16:00")
+    s.add_argument("--direcao", choices=["favor", "contra"], help="only with (or against) the day's direction")
+    s.add_argument("--stop", type=float, help="fixed stop in points (use with --alvo)")
+    s.add_argument("--alvo", type=float, help="fixed target in points")
+    s.set_defaults(fn=cmd_study_s4)
+
+    s = sub.add_parser("study-s5", help="setup S5: V pattern with a retest of up to 90%%, on WIN")
+    s.set_defaults(fn=cmd_study_s5)
+
+    s = sub.add_parser("study-s6", help="setup S6: retest of the first 15 minutes' range, WIN and WDO")
+    s.set_defaults(fn=cmd_study_s6)
+
+    s = sub.add_parser("study-s7", help="setup S7: inside bar in a pullback, WIN and WDO")
+    s.add_argument("--longer", action="store_true", help="10 and 15 minutes instead of 5 and 1")
+    s.set_defaults(fn=cmd_study_s7)
+
+    s = sub.add_parser("study-s8", help="setup S8: V pattern with a range breakout or a low-volume test, WIN and WDO")
+    s.set_defaults(fn=cmd_study_s8)
+
+    s = sub.add_parser("study-s9", help="setup S9: V pattern with the rule taught in the course, WIN and WDO")
+    s.set_defaults(fn=cmd_study_s9)
 
     s = sub.add_parser("study-ghost", help="event study: price after a level defense breaks or holds (stocks)")
     s.add_argument("symbol")

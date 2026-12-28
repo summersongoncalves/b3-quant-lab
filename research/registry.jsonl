@@ -126,3 +126,13 @@
 {"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 1.0, "filtro_volume": false}, "sharpe_daily": -0.2333585719634269, "days": 929}
 {"ts": "2026-12-19T00:27:24", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "search", "params": {"frac_alvo": 1.0, "filtro_volume": true}, "sharpe_daily": -0.17188931017830578, "days": 929}
 {"ts": "2026-12-19T00:27:49", "strategy": "reteste_fundo_confirmado", "dataset": "BBAS3_M5", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.1946951480775743, "days": 849}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "12:00", "k": 0.0}, "sharpe_daily": -0.021482770725477652, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "12:00", "k": 0.5}, "sharpe_daily": -0.012785206920391848, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "12:00", "k": 1.0}, "sharpe_daily": 0.005352068242531949, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "14:00", "k": 0.0}, "sharpe_daily": -0.04206837994925952, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "14:00", "k": 0.5}, "sharpe_daily": -0.022333057626039838, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "14:00", "k": 1.0}, "sharpe_daily": -0.033997665671547384, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "16:00", "k": 0.0}, "sharpe_daily": -0.06271253073692758, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "16:00", "k": 0.5}, "sharpe_daily": -0.05379832538965787, "days": 709}
+{"ts": "2026-12-27T19:07:12", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "search", "params": {"signal_time": "16:00", "k": 1.0}, "sharpe_daily": -0.06534508430547957, "days": 709}
+{"ts": "2026-12-27T19:07:30", "strategy": "momentum_intradiario", "dataset": "WDO_N_M5", "phase": "walkforward", "params": {"walk_forward": true}, "sharpe_daily": -0.048447463552826954, "days": 629}

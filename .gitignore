@@ -15,3 +15,6 @@ reports/**/*.png
 
 # repos de terceiros baixados só para leitura/estudo
 external/
+
+# Compiled MetaTrader indicators; rebuild from the .mq5 source.
+*.ex5
